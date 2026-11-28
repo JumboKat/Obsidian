@@ -24,3 +24,39 @@ class Point {
 ```
 
 We only need to use `virtual` in the functions of the base class; any function with the same signature in the derived class is automatically virtual too. Writing it again in the derived class is allowed but redundant.
+
+We can use virtual functions to reduce redundant function definitions in derived classes. For instance,  the `display()` function is only defined in `Point` and displays information used by all derived classes, but also makes use of a `virtual identify()` function that displays information specific to the object's class:
+```cpp
+class Point {
+	int x, y;
+	public:
+		Poin(int abs=0, int ord=0) {x=abs; y=ord;}
+		virtual void identify(){cout << "I am in Point\n";}
+		void display(){
+			identify();
+			cout << "Coordinates are: " << x << " " << y << "\n";
+		}
+};
+class Pointcol : public Point{
+	short col;
+	public:
+		Pointcol(int abs=0, int ord=0, int cl=1):Point)(abs, ord){col=cl;}
+		void identify(){ cout << "My colour is: " << col << "\n";
+		}
+};
+
+int main(){
+	Point p(3, 4); 
+	Pointcol pc(5, 9, 5);
+	p.display(); //calls Point::display() and Point::identify()
+	pc.display(); //calls Point::display() and Pointcol::identify()
+	
+	Point* adp = &p;
+	Pointcol* adpc = &pc;
+	adp->display();  //calls Point::display() and Point::identify()
+	adpc->display(); //calls Point::display() and Pointcol::identify()
+	
+	adp = adpc; // Point* type points to Pointcol
+}
+
+```

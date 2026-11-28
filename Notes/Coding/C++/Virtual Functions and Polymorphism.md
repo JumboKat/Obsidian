@@ -80,3 +80,4 @@ class Circle : public Shape {
 ```
 This is allowed; the caller of `Shape::clone` expects a `Shape*`. A `Circle*` implicitly converts to a `Shape*`. This only works for pointers or references to classes derived from the original expected class; returning an unrelated type like an `int` or `double` breaks it.
 #### A Virtual Function can be Declared in any Class
+A virtual function can be declared in a class that was derived from another. If the function declared `virtual` had already been defined in an ancestor class with the same arguments, it is now considered a new function.

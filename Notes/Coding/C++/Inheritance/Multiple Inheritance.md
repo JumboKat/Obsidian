@@ -109,5 +109,14 @@ class Pointcol : public virtual Point, public Col {
 class Pointmass : public virtual Point, public Mass {
 	public:
 		Pointmass(int abs, int ord, int m) : Mass(m){} //no info for Point
+};
+
+class Pointcolmass : public Pointcol, public Pointmass {
+	public:
+		Pointcolmass(int abs, int ord, short c, int m) : Point(abs, ord), Pointcol(abs, ord, c), Pointmass(abs, ord, m){
+		// pass arguments to Point, Pointcol and Pointmass constructors
+		// Mass constructor receives arguments from Pointmass constructor
+		// Col constructor receives from Pointcol constructor	
+		}
 }
 ```

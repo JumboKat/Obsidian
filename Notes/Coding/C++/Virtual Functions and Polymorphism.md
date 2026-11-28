@@ -24,7 +24,7 @@ class Point {
 ```
 
 We only need to use `virtual` in the functions of the base class; any function with the same signature in the derived class is automatically virtual too. Writing it again in the derived class is allowed but redundant.
-
+### Reducing Redundant Code
 We can use virtual functions to reduce redundant function definitions in derived classes. For instance,  the `display()` function is only defined in `Point` and displays information used by all derived classes, but also makes use of a `virtual identify()` function that displays information specific to the object's class:
 ```cpp
 class Point {
@@ -56,7 +56,12 @@ int main(){
 	adp->display();  //calls Point::display() and Point::identify()
 	adpc->display(); //calls Point::display() and Pointcol::identify()
 	
-	adp = adpc; // Point* type points to Pointcol
+	adp = adpc; // Point* type points to Pointcol type
+	adp->display(); //calls Point::display() and Pointcol::identify()
 }
 
 ```
+### Properties of Virtual Function
+The `virtual` status propagates to all descendants, not just direct derivations. This allows old code to call new code that didn't exist previously. It is possible for a new derived class can still use a virtual function belonging to the base class without altering the original function's code, as demonstrated in the previous example. In this way, virtual functions increase the reusability of base code.
+#### Over-definition of Virtual Functions
+If a virtual function has been over-defined, the functions with different signatures are considered different functions. Each can be declared `virtual` or not. For simplicity and legibility, it is recommended to avoid over-defining virtual fuc

@@ -15,4 +15,12 @@ adp->display(); // still calls Point::display()
 
 The compiler looks only at the declared type of the pointer, not the type of the object it points to. This is static binding.
 
-If we assign the `virtual` keyword to `Point`'s `display()` 
+If we assign the `virtual` keyword to `Point`'s `display()` function, the compiler instead generates code that checks the real object at the moment the line executes:
+```cpp
+class Point {
+	public:
+		virtual void display();
+}
+```
+
+We only need to use `virtual` in the functions of the base class; any function with the same signature in the derived class is automatically virtual too. Writing it again in the derived class is allowed but redundant.

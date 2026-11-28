@@ -64,4 +64,19 @@ int main(){
 ### Properties of Virtual Function
 The `virtual` status propagates to all descendants, not just direct derivations. This allows old code to call new code that didn't exist previously. It is possible for a new derived class can still use a virtual function belonging to the base class without altering the original function's code, as demonstrated in the previous example. In this way, virtual functions increase the reusability of base code.
 #### Over-definition of Virtual Functions
-If a virtual function has been over-defined, the functions with different signatures are considered different functions. Each can be declared `virtual` or not. For simplicity and legibility, it is recommended to avoid over-defining virtual fuc
+If a virtual function has been over-defined, the functions with different signatures are considered different functions. Each can be declared `virtual` or not. For simplicity and legibility, it is recommended to avoid over-defining virtual functions. If it is necessary, it is best that all functions of the same name have the same `virtual` status.
+#### Return Type of a Redefined Virtual Function
+Changing the return type in a redefined non-virtual function poses no issues, since the return type is known at compile time. However, changing the return type of a `virtual` function leads to a compilation error. Dynamic binding requires that both derived and base versions of the function be interchangeable from the perspective of the caller, which includes the return type. The *exception* to this rule is when the return value is **covariant** (a pointer or reference on a class):
+```cpp
+class Shape {
+	public:
+		virtual Shape* clone();
+};
+
+class Circle : public Shape {
+	public:
+		Circle* clone();
+};
+```
+This is allowed; the caller of `Shape::clone` expects a `Shape*`. A `Circle*` implicitly converts to a `Shape*`. This only works for pointers or references to classes derived from the original expected class; returning an unrelated type like an `int` or `double` breaks it.
+#### A Virtual Function can be Declared in any Class

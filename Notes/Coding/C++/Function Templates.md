@@ -78,5 +78,17 @@ template <class T, class U> T fct(T x, U y, T z) {
 int main(){
 	int n = 1, p = 2, q = 3;
 	float x = 2.5, y = 5.0;
+	
+	cout << fct(n,x,p) // displays 5 (int)
+	cout << fct(x, n, y) //displays 8.5 (float)
+	cout << fct(n, p, q) //displays 6 (int); T and U can be the same
+	cout << fct(n, p, x) // error, T cannot be both an int and a float
+	
+	// force conversions
+	cout << fct<int, float>(n, p, x) // forces T as an int and U as a float, so p is converted to a float
+	cout << fct<float>(n, p, x) // forces T to be a float, so n is converted. U is not specified, so it is deduced from the argument's type.
 }
 ```
+
+The mode of transmission (by value or by reference) plays no role in identifying the parameters' type. The compiler only looks at the type passed, not the method of passing. Also, conversion has no meaning in the deduction step; the compiler does not try to convert the arguments to make them fit. This means a compiler cannot decide between a reference and a reference to a constant.
+

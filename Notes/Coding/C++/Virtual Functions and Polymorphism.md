@@ -104,3 +104,20 @@ int main(){
 }
 ```
 The inside f, the call `g(*adp)` occurs. Since it is passed by value, the copy constructor is invoked. However, although the object passed is of type B, the compiler only knows `adp` as an `A*` type, so it calls A's copy constructor. Since we can't make constructors (including the copy constructor) virtual, we cannot fix this. The parameter a in g is a copy of type A, having lost the members unique to B.
+
+To avoid this, always pass objects by reference instead of by value. Or, define a virtual clone() function:
+```cpp
+class A{
+	public:
+		virtual A* clone() const { return new A(*this);}
+		virtual ~A() {}
+};
+
+class B : public A {
+	public:
+		B* clone() const { return new B(*this);}
+};
+```
+`Clone()` is just a regular member function, so it can be virtual. Each version calls the constructor of its own class, where the exact type is known. 
+#### A Destructor can be Virtual
+

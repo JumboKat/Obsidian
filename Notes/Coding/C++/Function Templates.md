@@ -106,4 +106,44 @@ char c('e'); //instead of char c = 'e'
 #### Limits on Template Function Calls
 When defining a template class, a type parameter can match any type, standard or class. The compiler has no way of prohibiting certain types. So, type parameter `T` can correspond to an int, float, int*, int**, t, t*, or t** (with t being a class type).
 
-To require that a type parameter corresponds to a pointer, we use the 
+To require that a type parameter corresponds to a pointer, we use the notation:
+```cpp
+template <class T> void fct(T*)
+```
+Any call with an argument that is not a pointer results in a compilation error.
+
+When dealing with classes, an error occurs if the template attempts an operation that has not been over-defined, like `>`. An error also occurs if it tries to call a constructor signature that has not been defined:
+```cpp
+template <class T> void fct(T){
+	//fails if the class does not define a 2-operator constructor
+	T x(2, 5); 
+}
+```
+
+A template can also define ordinary parameters alongside type parameters:
+```cpp
+template <class T> int count(T* tab, int n){
+	int i, nz = 0;
+	for (i = 0; i < n; i++) if (!tab[i]) nz++;
+	return nz;
+}
+```
+### Over-definition of Templates
+We can over-define template functions, i.e. define several templates with different arguments:
+```cpp
+template <class T> T min(T a, T b) {...}
+template <class T> T min(T a, T b, T c) {...}
+```
+We can avoid ambiguity as long as the arguments do not match (e.g. different number, different positions of type parameters, different ordinary parameters, pointers or not). The following are all distinct definitions of the min function:
+
+```cpp
+template T min( T a, T b) { // pattern I 
+	if ( a < b) return a; else return b; } 
+template T min( T* a, T b) { // pattern II 
+	if (* a < b) return *a; else return b; } 
+template T min( T a, T* b) { // pattern III 
+	if ( a < * b) return a; else return *b; }
+```
+However, a call such as `min(&n, &p)` leads to ambiguity. We can define another function with the header `template T min(T*, T*)`, but this requires changing the body (pointer comparisons simply compare the addresses):
+```cpp
+```

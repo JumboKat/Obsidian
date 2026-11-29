@@ -1,0 +1,1 @@
+A **function template**, also called a **generic function** or **model function**, allows for a function to be defined once with a placeholder type, allowing the compiler to adapt the function body to any type.

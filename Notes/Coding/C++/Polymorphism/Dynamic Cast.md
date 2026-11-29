@@ -36,8 +36,17 @@ int main(){
 	adb = dynamic_cast<B*>(ada); // silently fails, adb's address is now 0
 	cout << adb << "\n"; // prints 00000000
 	ada = &b; // ada of A* type, points on a B
+	adb = dynamic_cast<B*>(ada); // ada points to a B, cast works
+	cout << adb << "\n"; // prints non-zero address 0077F9B0
 	
+	//upcast; ada points to a B, which derives from A
+	ada1 = dynamic_cast<A*>(ada) // every B is also an A
+	cout << ada1; // prints non-zero address
+	adc = dynamic_cast<C*>(ada) // downcast, adc's address is 0
+	cout << adc; // prints 0 as the address
 	
+	adb = &b; // adb of B* type points to a B
+	ada1 = dynamic_cast<A*>(adb); // upcast, will always work
 }
 ```
 

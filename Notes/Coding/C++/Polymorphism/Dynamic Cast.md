@@ -8,4 +8,35 @@ There are two stages of checking:
 1. **At compile time**: the compiler only checks if the conversion is plausible, i.e. `Pointcol` is derived from `Point`. Casting to an unrelated class would be rejected.
 2. **At runtime**: checks whether `adp` points to an object of type `Pointcol` (or its descendent). 
 
-`dynamic_cast` only succeeds if the pointed object exactly matches the target type, or is a type derived from it. If it fails, it returns 0 or `nullptr` for pointers , and references (throws `std::bad_cast` exception since there is no null reference).
+`dynamic_cast` only succeeds if the pointed object exactly matches the target type, or is a type derived from it. If it fails, it returns 0 or `nullptr` for pointers, and throws `std::bad_cast` exception for references (there is no such thing as a null reference). A dynamic cast only works when the base class is polymorphic (has at least one virtual function). 
+
+```cpp
+class A {
+	public:
+		virtual void display() {}
+};
+
+class B : public A {
+	public:
+		void display() {}
+};
+
+class C: public B {
+	public: 
+		void display(){}
+};
+
+int main(){
+	A a; B b; C c;
+	A* ada, *ada1;
+	B *adb, *adb1;
+	C *adc;
+	
+	ada = &a; //ada is of A* type and points to an A
+	adb = dynamic_cast<B*>(ada); // silently fails, adb's address is now 0
+	cout << adb << "\n"; // prints 00000000
+	ada = &b; // ada of A* type, points on a B
+	 
+}
+```
+

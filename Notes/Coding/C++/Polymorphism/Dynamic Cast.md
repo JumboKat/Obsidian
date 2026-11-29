@@ -2,7 +2,7 @@ A **dynamic cast** is a cast from a base pointer to a derived pointer that is on
 
 While virtual functions let you act on an object according to its real type, the pointer's own type is itself normally fixed at compile time.
 
-With a C-style cast (e.g. `(Pointcol*) adp`, the compiler trusts that adp points to a valid object type (e.g. a descendent class). However, if `adp` points to a `Point`, you get undefined behaviour. A `dynamic_cast` checks the object's real type at the time of execution. 
+With a C-style cast (e.g. `(Pointcol*) adp`, the compiler trusts that `adp` points to a valid object type (e.g. a descendent class). However, if `adp` points to a `Point`, you get undefined behaviour. A `dynamic_cast` checks the object's real type at the time of execution. 
 
 There are two stages of checking:
 1. **At compile time**: the compiler only checks if the conversion is plausible, i.e. `Pointcol` is derived from `Point`. Casting to an unrelated class would be rejected.
@@ -36,7 +36,8 @@ int main(){
 	adb = dynamic_cast<B*>(ada); // silently fails, adb's address is now 0
 	cout << adb << "\n"; // prints 00000000
 	ada = &b; // ada of A* type, points on a B
-	 
+	
+	
 }
 ```
 

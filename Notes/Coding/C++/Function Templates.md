@@ -163,3 +163,18 @@ int main(){
 }
 ```
 In this example, a template that accepts parameters by value and a template that accepts parameters by reference both match to the same call.
+### Specialization of Function Templates
+In some cases, a template may not perform the intended function for certain types. For example, the `min` function as-is when given a string (pointer) as arguments, will simply compare their addresses rather than the content of the strings. To solve this, we can define a non-template version of the function to handle specific cases:
+```cpp
+#include <iostream>
+#include string.h>
+using namepspace std;
+template <class T> T min(T a, T b) {
+	if (a < b) return a; else return b;
+}
+
+const char* min(const char* cha, const char* chb) { //ordinary function
+	if (strcmp(cha, chb) < 0) return cha;
+	else return chb;
+}
+```

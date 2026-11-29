@@ -91,4 +91,19 @@ int main(){
 ```
 
 The mode of transmission (by value or by reference) plays no role in identifying the parameters' type. The compiler only looks at the type passed, not the method of passing. Also, conversion has no meaning in the deduction step; the compiler does not try to convert the arguments to make them fit. This means a compiler cannot decide between a reference and a reference to a constant.
+#### Initializing Standard Variable Types
+A template can initialize an object of type parameter T using constructor-style syntax. This works for both class types and standard types:
+```cpp
+template <class T> void fct(T a){
+	T x(3);
+}
+```
+If `T` is a class, `T x(3)` creates an object `x` by calling its constructor. If `T` is a built-in type like `int`, the compiler recognizes this line as `int x = 3`. This language rule allows both class-type and standard-type variables to be created with the same line. We can also use this substitute in any C++ instruction, not just templates:
+```cpp
+double x(3.5); // instead of double x = 3.5
+char c('e'); //instead of char c = 'e'
+```
+#### Limits on Template Function Calls
+When defining a template class, a type parameter can match any type, standard or class. The compiler has no way of prohibiting certain types. So, type parameter `T` can correspond to an int, float, int*, int**, t, t*, or t** (with t being a class type).
 
+To require that a type parameter corresponds to a pointer, we use the 

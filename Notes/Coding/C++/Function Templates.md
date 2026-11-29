@@ -16,6 +16,31 @@ We only change the header here. `T` is a **type parameter**, representing an arb
 
 For a template function to work on user-defined classes, the operation performed must be defined by the user within the class definition:
 ```cpp
+class Vect {
+	int x, y;
+	public:
+		Vect(int abs = 0, int ord = 0) { x = abs; y = ord;}
+		void display(){...}
+		friend int operator < (Vect, Vect);
+};
+int operator <(Vect a, Vect b){
+	return a.x*a.x + a.y * a.y < b.x*b.x + b.y*b.y;
+}
 
+int main(){
+	Vect u(3, 2), v(4, 1), w;
+	w = min(u, v); //w = (3,2)
+}
 ```
 
+Template functions may also apply to a [[Class Templates||template class]]. Template definitions are placed in a .h extension file.
+### Type Parameters
+A template function may have one or more type parameters, each preceded by either the `class` or `typename` keyword. The following example defines two type parameters `T` and `U`:
+```cpp
+template <class T, class U> T fct(T a, T* b, U c){
+	T x; //local variable x of T type
+	U* addr; //local variable adr of U* type
+	adr = new U[10]; //array allocation of 10 items of U type
+} 
+```
+Within the function, these type parameters can be used in any way that a

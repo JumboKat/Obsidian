@@ -144,6 +144,22 @@ template T min( T* a, T b) { // pattern II
 template T min( T a, T* b) { // pattern III 
 	if ( a < * b) return a; else return *b; }
 ```
-However, a call such as `min(&n, &p)` leads to ambiguity. We can define another function with the header `template T min(T*, T*)`, but this requires changing the body (pointer comparisons simply compare the addresses):
+However, a call such as `min(&n, &p)` breaks the logic, since pointer comparisons simply compare the addresses rather than the values they point to. We can define another function with the header `template T min(T*, T*)` that compares the pointed values:
 ```cpp
+template T min( T* a, T* b) { // patter IV
+	if (* a < * b) return *a; 
+	else return *b; 
+}
 ```
+This now introduces ambiguity, since the call `min(&n, &p)` matches both pattern I and pattern IV. This does still work for *some* compilers; In standard C++, the compiler applies partial ordering when two templates match, choosing the more specialized one (so pattern IV would be chosen here).
+
+Since the mode of transmission has no effect on the chosen type parameters, it also has no role in resolving multiple matching templates:
+```cpp
+template <class T> f(T a) {...}
+template <class T> f(T& a) {...}
+int main(){
+	int n;
+	f(n); //ambiguity
+}
+```
+In this example, a template that accepts parameters by value and a template that accepts parameters by reference both match to the same call.

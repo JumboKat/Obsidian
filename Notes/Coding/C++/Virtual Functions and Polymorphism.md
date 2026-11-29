@@ -87,3 +87,20 @@ The following are restrictions on the use of virtual functions.
 Since dynamic binding is the act of choosing which version of a function to call based on the type of object calling it, this does not apply to ordinary functions not belonging to a class (even if they are a [[Friend Functions||friend]] of a class).
 #### Constructors Cannot be Virtual
 Dynamic binding does not apply to normal constructors. The constructor is responsible for creating the object, so there does not yet exist an object who's type would determine the choice to call it. Additionally, the exact class is always named when calling its constructor (`Point p(1,2);` or `new Pointcol()`), so nothing is to be decided dynamically.
+
+However, an issue can arise involving the [[Copy Constructor||copy constructor]]. Take the example below:
+```cpp
+class A {...}
+class B: public A{...}
+
+void g(A a){...} // takes its argument by value
+ 
+void f(A* adp){ 
+	g(*adp); //pass *adp by value
+}
+int main(){
+	B b;
+	f(& b); //adp points to B, but adp is of type A*
+}
+```
+The inside f, the call `g(*adp)` occurs. Since it is passed by value, the copy constructor is invoked. However, although the object passed is of type B, the compiler only knows `adp` as an `A*` type, so it calls A's copy constructor. Since we can't make constructors (including the copy constructor) virtual, we cannot fix this. The parameter a in g is a copy of type A, having lost the members unique to B.

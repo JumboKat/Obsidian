@@ -69,4 +69,14 @@ min<int>(c, n); //forces parameters to convert to an int before call
 min<char>(q, n) // forces conversion to a char
 ```
 
-W
+We can force multiple types when necessary:
+```cpp
+template <class T, class U> T fct(T x, U y, T z) {
+	return x + y + z;
+}
+
+int main(){
+	int n = 1, p = 2, q = 3;
+	float x = 2.5, y = 5.0;
+}
+```

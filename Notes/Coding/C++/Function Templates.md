@@ -178,3 +178,6 @@ const char* min(const char* cha, const char* chb) { //ordinary function
 	else return chb;
 }
 ```
+
+Here we define the second function as an ordinary function, not a template. When a function's template and non-template versions both match a call equally well, C++ chooses the non-template version. So in the example above, if a call is made providing two strings, the specialized version is called over the generic template version. This is technically called a **non-template overload**.
+

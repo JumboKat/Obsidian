@@ -43,4 +43,30 @@ template <class T, class U> T fct(T a, T* b, U c){
 	adr = new U[10]; //array allocation of 10 items of U type
 } 
 ```
-Within the function, these type parameters can be used in any way that a
+Within the function, these type parameters can be used in any way that a type is used in the definition of the template.
+
+Each type parameter can only substitute for one type, so it is important that the supplemented arguments exactly match the function's specified parameters:
+```cpp
+template <typename T> T min(T a, T b) {
+	return a < b ? a : b;
+}
+
+int n; char c; unsigned int q;
+const int ci1 = 10, ci2 = 12;
+int t[10];
+int* adi;
+
+min(n, c); //error, T cannot match to both an int and a char
+min(n, q); //error, int and unsigned int are different types
+min(n, ci1); //error, int and const int are different
+min(ci1, ci2); // ok
+min(t, adi); // ok, since t converts to an int*
+```
+
+We can avoid errors by specifying one or more type settings at the time of the template's call:
+```cpp
+min<int>(c, n); //forces parameters to convert to an int before call
+min<char>(q, n) // forces conversion to a char
+```
+
+W

@@ -80,4 +80,10 @@ class Circle : public Shape {
 ```
 This is allowed; the caller of `Shape::clone` expects a `Shape*`. A `Circle*` implicitly converts to a `Shape*`. This only works for pointers or references to classes derived from the original expected class; returning an unrelated type like an `int` or `double` breaks it.
 #### A Virtual Function can be Declared in any Class
-A virtual function can be declared in a class that was derived from another. If the function declared `virtual` had already been defined in an ancestor class with the same arguments, it is now considered a new function.
+A virtual function can be declared in a class that was derived from another. If the function declared `virtual` had already been defined in an ancestor class with the same arguments, it is now considered a new function, as if it was an over-defined version of the function. Every descendent class that redefines the function calls this virtual function, though the original function can still be called using the range operator (and will be statically bound).
+### Restrictions on Virtual
+The following are restrictions on the use of virtual functions.
+#### Only Member Functions can be Virtual
+Since dynamic binding is the act of choosing which version of a function to call based on the type of object calling it, this does not apply to ordinary functions not belonging to a class (even if they are a [[Friend Functions||friend]] of a class).
+#### Constructors Cannot be Virtual
+Dynamic binding does not apply to normal constructors. The constructor is responsible for creating the object, so there does not yet exist an object who's type would determine the choice to call it. Additionally, the exact class is always named when calling its constructor (`Point p(1,2);` or `new Pointcol()`), so nothing is to be decided dynamically.

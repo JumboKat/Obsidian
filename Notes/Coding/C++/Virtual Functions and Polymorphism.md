@@ -120,4 +120,24 @@ class B : public A {
 ```
 `Clone()` is just a regular member function, so it can be virtual. Each version calls the constructor of its own class, where the exact type is known. 
 #### A Destructor can be Virtual
+Not only is it possible to declare a destructor as `virtual`, it is recommended; if a destructor of a base class is called to handle an object of a derived class, it will not delete dynamically-allocated data members, if the derived class has any. Thus, it is recommended to make the base class destructor virtual, even if it is empty.
 
+In summary, we can avoid the issue by providing, in the base class, one of the following:
+- No destructors.
+- A private or protected destructor.
+- A public and virtual destructor.
+#### The Assignment Operator
+Although we can declare `operator=` as `virtual`, it does not give real polymorphism, because the base and derived assignment operators do not have the same signature:
+```cpp
+class A {
+	public:
+		virtual A& operator=(const A& a);
+};
+
+class B: public A {
+	public:
+		B& operator=(const B& b)
+};
+```
+
+Since the two accept different arguments and have different return types, the `operator=` in B is not considered an override of the same function in A. Hence, the `virtual` keyword here does nothing.

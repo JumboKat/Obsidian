@@ -180,4 +180,24 @@ const char* min(const char* cha, const char* chb) { //ordinary function
 ```
 
 Here we define the second function as an ordinary function, not a template. When a function's template and non-template versions both match a call equally well, C++ chooses the non-template version. So in the example above, if a call is made providing two strings, the specialized version is called over the generic template version. This is technically called a **non-template overload**.
+#### Partial Specializations
+We can make partial specializations through overloading by changing type parameters:
+```cpp
+template<class T, class U> void fct(T a, U b) {...}
+template<class T> void fct(T a, T b){...}
+```
+The second definition is more specialized than the first, and is called when both arguments are of the same type.
 
+Specialization is especially useful when requiring special treatment for pointer types:
+```cpp
+template<class T> void f(T, t) {...}
+template<class T> void f(T* t) {...}
+```
+Again, the more specialized template will be called depending on the supplied arguments.
+
+We can also distinguish between constant references/pointers and non-constant references/pointers.
+```cpp
+template<class T> void f(T& t){...}
+template<class T> void f(const T& t){...}
+
+```

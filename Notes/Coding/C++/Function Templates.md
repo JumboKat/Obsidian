@@ -197,7 +197,52 @@ Again, the more specialized template will be called depending on the supplied ar
 
 We can also distinguish between constant references/pointers and non-constant references/pointers.
 ```cpp
-template<class T> void f(T& t){...}
-template<class T> void f(const T& t){...}
+template<class T> void f(T& t){...} //pattern I
+template<class T> void f(const T& t){...} //pattern II
 
+int n; const int cn = 12;
+f(n); //calls pattern I
+f(cn); // calls pattern II
+```
+### Algorithm to Instantiate a Function Template
+When a call to a function is made, the algorithm checks for the following possible functions to call in this order:
+- Ordinary functions with the exact name and type match. If one exact match is found, call it. If there are multiple, there is ambiguity (compilation error). 
+- All templates with the a matching name and type parameters. If only one exact match is found, call it.
+- Among matching templates, choose the most specialized one. 
+- If no function template is suitable, re-examine all ordinary functions as simple over-defined functions.
+#### Examples
+```cpp
+template<class T> void f(T t, int n){...} //pattern 1
+template<class T> void f(T t, float x){...} //pattern 2
+
+int main(){
+	double y = 10.0;
+	f(y,10); //OK, calls pattern 1
+	f(y, 1.25); //ambiguous, a double can either convert to a float or int, so both calls are equally valid
+	f(y, 1.25f); //Ok
+}
+```
+
+```cpp
+template <class T> void f(T t, float x){...} //pattern 1
+template <class T> void f(T t, U u){...}     //pattern 2
+
+int main(){
+	double y;
+	float x;
+	f(x,y); // OK, calls pattern 2
+	f(y,x); // calls pattern 1
+}
+```
+
+```cpp
+template <class T> void f(T t, float x){...}
+
+int main(){
+	double y;
+	float x;
+	f(x, y); //OK, T=float and y converts to a float
+	f(y, x): // OK, T=double
+	f(x, "hello"); //invalid, char* cannot convert into a float
+}
 ```

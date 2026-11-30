@@ -31,6 +31,17 @@ sorting-spec: |-
   Pointers
   C-Style Strings
   Classes and Objects
+  Friend Functions
+  Operator Overloading
+  Type Conversions
+  Inheritance
+  Polymorphism
+  target-folder: Obsidian/Notes/Coding/C++/Pointers
+  Pointers
+  Arrays and Pointers
+  Generic Pointers
+  Pointer Operations
+  Dynamic Management
   
   target-folder: Obsidian/Notes/Coding/C++/Basic Structures
   Basic Types
@@ -40,12 +51,6 @@ sorting-spec: |-
   Statements
   Input and Output
   Program Structure
-  target-folder: Obsidian/Notes/Coding/C++/Pointers
-  Pointers
-  Arrays and Pointers
-  Generic Pointers
-  Pointer Operations
-  Dynamic Management
   
   target-folder: Obsidian/Notes/Coding/C++/Classes and Objects
   OOP
@@ -63,7 +68,24 @@ sorting-spec: |-
   Static Members
   Dynamic Objects
   Array of Objects
+  target-folder: Obsidian/Notes/Coding/C++/Operator Overloading
+  Operator Overloading
+  Transmission by Reference
+  Increment and Decrement Operators
+  Assignment Operator (=)
+  [ ] Operator
+  Functors (The () Operator)
   
+  target-folder: Obsidian/Notes/Coding/C++/Inheritance
+  Simple Inheritance
+  Redefining Members
+  Destructor and Constructor Inheritance
+  Access Control
+  Copy Constructor and Inheritance
+  Conversion of Base and Derived Types
+  Limitations on Inheritance
+  Multiple Inheritance
+
   target-folder: Obsidian/Notes/Coding/Intro to AI
   Defining AI
   Machine Learning

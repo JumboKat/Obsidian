@@ -178,5 +178,23 @@ template <class T, int n> class Table {
 Table<Point, 10>::Table(...){...}
 ```
 #### Specializing a Class
-While it is more common to specialize one or more member functions, we can also specialize the class itself, which may also include specializing certain member functions. For example, we can specialize the template class `Point` for the char type with `class Point<char>{...}`. A specialized class is treated as a brand-new class that does not inherit anything from the primary template. All functions must be redefined if they are to be used.
+While it is more common to specialize one or more member functions, we can also specialize the class itself, which may also include specializing certain member functions. For example, we can specialize the template class `Point` for the char type with `class Point<char>{...}`. A specialized class is treated as a brand-new class that does not inherit anything from the primary template. All functions must be explicitly included in the definition (and possibly redefined) if they are to be used.
 
+A class with multiple type/expression parameters can be partially specialized; fixing only some of its parameters to a specific type:
+```cpp
+template <class T, class U> class A{...} //pattern A
+template <class T> class A <T, T*> {...} //pattern B
+
+A<int, float> a1; // uses pattern A
+A<int, int*> a2; // uses pattern B which is more specialized
+```
+Here, the `<T, T*>` that comes after the class name `A` tells the compiler the pattern to match that specialization to (second parameter is a pointer on the first parameter's type).
+### Default Parameters
+Defaults can be defined for certain parameters in the same way that function parameter defaults are defined:
+```cpp
+template<class T, class U = float> class A {...};
+template<class T, int n = 3> class B {...};
+
+A<int> a; // equivalent to A<int, float> a;
+B<int> b: 
+```

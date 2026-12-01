@@ -113,4 +113,23 @@ template <class T, int n> class Table {...}; //illegal
 ```
 Only one template is permitted per name, though specializations are the same template are allowed.
 
-It is a design choice on whether to use expression parameters or to 
+It is a design choice on whether to use expression parameters or to specify them as arguments to the constructor. There are subtle differences depending on which choice is made. Take the two definitions as an example:
+```cpp
+template <class T, int n> class Table { // size is an expression parameter
+	T tab[n]
+	public: 
+		Table(){...}
+};
+
+Table<int, 4> t; // instantiation
+
+template <class T> class Table {
+	T* tab;
+	int size;
+	public:
+		Table(int n) : tab(new T[n]), size(n) { }
+		~Table() { delete[] tab;}
+}
+```
+
+- Memory:

@@ -63,3 +63,14 @@ Test <Point<int>, Point<float>, char*> ce3;
 ```
 
 Class templates do not run into the problem of type matching that template functions do. With a function template, the compiler has to deduce `T` from the types of the arguments passed to it. With a class template, type parameters are stated explicitly, so there is nothing to be deduced.
+
+An exception to this is when a template function takes a template class as a parameter:
+```cpp
+template <class T> void fct(Point<T> p){...}
+
+Point<int> ai(3, 5);
+fct(ai); //compiler deduces that T is an int, instantiates fct<int>(Point<int>)
+```
+The compiler matches `Point<T>` with the argument `Point<int>` and deduces that `T` is an `int`. To instantiate `fct<int>`, the compiler also requires `Point<int>` to exist, so it instantiates it as well, if it has not been already. A template instantiation can trigger others.
+
+Within a template, creating local variables is complicated since it is not known whether type parameter T is a basic type or class type.

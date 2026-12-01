@@ -114,7 +114,8 @@ template <class T, int n> class Table {...}; //illegal
 Only one template is permitted per name, though specializations are the same template are allowed.
 
 It is a design choice on whether to use expression parameters or to specify them as arguments to the constructor. There are subtle differences depending on which choice is made. Take the two definitions as an example:
-```cpp
+```cpp 
+// A
 template <class T, int n> class Table { // size is an expression parameter
 	T tab[n]
 	public: 
@@ -123,13 +124,45 @@ template <class T, int n> class Table { // size is an expression parameter
 
 Table<int, 4> t; // instantiation
 
+// B
 template <class T> class Table {
 	T* tab;
 	int size;
 	public:
 		Table(int n) : tab(new T[n]), size(n) { }
 		~Table() { delete[] tab;}
+};
+Table<int> t(4);
+
+```
+- Memory: In A, the array is part of the object, so it lives wherever the object lives. It is fixed at compile time. In B, the array is dynamically allocated on the heap at run time by the constructor.
+- Flexibility: B allows the size to come from the user at run time, while A's size must be constant.
+- Type identity: with A, `Table<int, 4>` and `Table<int, 5>` are different classes; we cannot assign one to another or pass one to a function that expects another. With B, all objects belong to the same class, regardless of size.
+- Cost: A has no heap allocation and does not require defining a destructor; B requires a destructor, copy constructor, and `operator=` to handle its dynamic parts.
+### Specialization
+Specialization works slightly differently for class templates compared to function templates.
+
+We can specialize a specific member function rather than the entire class:
+```cpp
+#include <iostream>
+using namespace std;
+template<class T> class Point {
+	T x; T y;
+	public:
+		Point(T abs = 0, T or = 0) { x = abs; y = ord;}
+		void display();
+};
+template <class T> void Point<T>::display(){
+	cout << x << " " << y << "\n";
+}
+void Point<char>::display(){
+	cout << (int)x << " " << (int)y << "\n";
+}
+
+int main(){
+	Point<int> ai(3, 5); ai.display() // prints 3 5
+	Point<char> ac('d',)
 }
 ```
 
-- Memory:
+The 

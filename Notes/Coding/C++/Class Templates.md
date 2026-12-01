@@ -61,7 +61,7 @@ We can even use a template class as an effective parameter:
 ```cpp
 Test <Point<int>, Point<float>, char*> ce3;
 ```
-
+#### Type Matching
 Class templates do not run into the problem of type matching that template functions do. With a function template, the compiler has to deduce `T` from the types of the arguments passed to it. With a class template, type parameters are stated explicitly, so there is nothing to be deduced.
 
 An exception to this is when a template function takes a template class as a parameter:
@@ -72,5 +72,18 @@ Point<int> ai(3, 5);
 fct(ai); //compiler deduces that T is an int, instantiates fct<int>(Point<int>)
 ```
 The compiler matches `Point<T>` with the argument `Point<int>` and deduces that `T` is an `int`. To instantiate `fct<int>`, the compiler also requires `Point<int>` to exist, so it instantiates it as well, if it has not been already. A template instantiation can trigger others.
+#### Initializing Local Variables
+Within a template, creating local variables is complicated since it is not known whether type parameter T is a basic type or user-class type. For example, if we wanted to create a local variable with a 'zero' value:
+```cpp
+T v = 0; //fails for a class with no int conversion
+T v(0); // same
+```
 
-Within a template, creating local variables is complicated since it is not known whether type parameter T is a basic type or class type.
+The new standard initialization syntax uses curly braces to fix this: `T v{}`. This initializes basic types to 0 and calls the default constructor for class types. We can also use it to rewrite the constructor's default values:
+```cpp
+Point(T abs = T{}, T ord = T{}) { x = abs; y = ord;}
+```
+It also means that whatever class replacing `T` does not need to be constructible from an int value.
+#### Static Members
+Static members exist per instantiation. So, `Point<int>` and `Point<double>` are unrelated classes and have their own static members, while all objects of `Point<int>` type will share the same static members.
+### Expression Parameters

@@ -106,4 +106,11 @@ class Ti {
 
 A class template can have as many expression parameters used anywhere in the definition. The corresponding effective parameters must be of the same type, with trivial conversions (between basic types is fine, but no user-defined conversions); otherwise no conversion is possible. 
 
-Unlike with a [[Function Templates#Over-definition of Templates||function template]], it is not possible to over-define a class template. We *cannot* create several templates of the same name but with a different list of parameters (type or expressions).
+Unlike with a [[Function Templates#Over-definition of Templates||function template]], it is not possible to over-define a class template. We *cannot* create several templates of the same name but with a different list of parameters (type or expressions):
+```cpp
+template <class T> class Table {...};
+template <class T, int n> class Table {...}; //illegal
+```
+Only one template is permitted per name, though specializations are the same template are allowed.
+
+It is a design choice on whether to use expression parameters or to 

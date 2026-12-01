@@ -196,5 +196,8 @@ template<class T, class U = float> class A {...};
 template<class T, int n = 3> class B {...};
 
 A<int> a; // equivalent to A<int, float> a;
-B<int> b: 
+B<int> b; // equivalent to B<int, 3> b;
 ```
+Function templates have no use for default parameters, since function parameter types are automatically deduced from the call arguments.
+### Identity of Class Templates
+Objects whose type is an instance of a class template are only considered the same type if their type parameters are 

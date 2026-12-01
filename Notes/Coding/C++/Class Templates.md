@@ -141,7 +141,7 @@ Table<int> t(4);
 - Cost: A has no heap allocation and does not require defining a destructor; B requires a destructor, copy constructor, and `operator=` to handle its dynamic parts.
 ### Specialization
 Specialization works slightly differently for class templates compared to function templates.
-
+#### Specializing a Member Function
 We can specialize a specific member function rather than the entire class:
 ```cpp
 #include <iostream>
@@ -161,8 +161,22 @@ void Point<char>::display(){
 
 int main(){
 	Point<int> ai(3, 5); ai.display() // prints 3 5
-	Point<char> ac('d',)
+	Point<char> ac('d', 'y'); ac.display() // prints 100 121
 }
 ```
 
-The 
+Here, `void Point<char>::display()` tells the compiler that a `Point<char>` object must use this specific function definition over the generic one.
+#### Specializing a Member Function for all Parameters
+We can specialize a member function based on several type parameters, as well as specific values for expression parameters:
+```cpp
+template <class T, int n> class Table {
+	T tab[n];
+	public:
+	Table() {...}
+};
+// specialized constructor for arrays of 10 Point-type elements.
+Table<Point, 10>::Table(...){...}
+```
+#### Specializing a Class
+While it is more common to specialize one or more member functions, we can also specialize the class itself, which may also include specializing certain member functions. For example, we can specialize the template class `Point` for the char type with `class Point<char>{...}`. A specialized class is treated as a brand-new class that does not inherit anything from the primary template. All functions must be redefined if they are to be used.
+

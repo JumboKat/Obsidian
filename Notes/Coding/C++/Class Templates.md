@@ -87,3 +87,23 @@ It also means that whatever class replacing `T` does not need to be constructibl
 #### Static Members
 Static members exist per instantiation. So, `Point<int>` and `Point<double>` are unrelated classes and have their own static members, while all objects of `Point<int>` type will share the same static members.
 ### Expression Parameters
+Alongside type parameters, a class template can define an expression parameter, which is supplied as a constant on instantiation:
+```cpp
+template <class T, int n> class Table {
+	T tab[n];
+	...
+};
+
+// T = int, n = 4
+Table <int, 4> ti;
+/* this corresponds to the following statement:
+class Ti {
+	int tab[4];
+	...
+};
+*/
+```
+
+A class template can have as many expression parameters used anywhere in the definition. The corresponding effective parameters must be of the same type, with trivial conversions (between basic types is fine, but no user-defined conversions); otherwise no conversion is possible. 
+
+Unlike with a [[Function Templates#Over-definition of Templates||function template]], it is not possible to over-define a class template. We *cannot* create several templates of the same name but with a different list of parameters (type or expressions).

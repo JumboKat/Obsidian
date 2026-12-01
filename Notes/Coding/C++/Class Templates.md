@@ -23,4 +23,15 @@ template <class T> void Point<T>::display()
 - `Point<T>` states that the function is a member of the class `Point<T>`.
 - The keyword `class` is interchangeable with the keyword `typename`.
 ### Using a Class Template
-Once a template has been defined, we can create an object with a statement like": `Point<int> ai;`
+Once a template has been defined, we can create an object with a statement like: 
+```cpp
+Point<int> ai;
+```
+From this, the compiler instantiates a definition of the Point class with `T` taking on the `int` type, as if we had provided a new definition of the class. We can provide arguments to the constructor like so:
+```cpp
+Point<int> ai(3, 5);
+Point<double> ad(3.5, 2.3);
+```
+
+Class templates can't be precompiled; each typed version is only generated when a call is made for it. The user needs the source of all member functions so that the compiler can generate whatever version they request. With ordinary functions, class declarations are placed in a `.h` file, with the member function definitions placed in a `.cpp`. With class templates, the class declaration and all of its member function definitions are placed in the `.h` file.
+

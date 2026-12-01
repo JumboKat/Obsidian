@@ -49,3 +49,17 @@ The template is not limited to basic types. `T` can also be adapted to a user-de
 These requirements are only checked when a class is instantiated. The template itself will compile fine, and an error only occurs when a call is made for `Point<ClassType>`, and the class does not support what the template does with it.
 ### Instantiation of a Class Template
 A class template has type parameters and expression parameters, which work the same way they do for [[Function Templates#Type Parameters||function parameters]]. 
+
+A class template instance is declared by providing the number of effective arguments equal to the number of parameters in the template list (the `template <...>` part):
+```cpp
+template <class T, class U, class V> class Test {...}
+
+Test <int, float, int> ce1;
+Test <char*, int, obj> ce2; // obj is a user-defined class
+```
+We can even use a template class as an effective parameter:
+```cpp
+Test <Point<int>, Point<float>, char*> ce3;
+```
+
+Class templates do not run into the problem of type matching that template functions do. With a function template, the compiler has to deduce `T` from the types of the arguments passed to it. With a class template, type parameters are stated explicitly, so there is nothing to be deduced.

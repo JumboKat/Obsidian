@@ -200,4 +200,32 @@ B<int> b; // equivalent to B<int, 3> b;
 ```
 Function templates have no use for default parameters, since function parameter types are automatically deduced from the call arguments.
 ### Identity of Class Templates
-Objects whose type is an instance of a class template are only considered the same type if their type parameters are 
+Objects whose type is an instance of a class template are only considered the same type if their type parameters and expression parameters are an exact match:
+```cpp
+Table<int, 12> t1;
+Table<float, 12> t2;
+
+t2 = t1; //error, these are not the same type, first parameter doesn't match
+
+Table<int, 15> ta;
+Table<int, 20> tb;
+ta = tb; //error, second parameter does not match
+```
+
+The compiler also cannot convert the types to allow assignment (like float-> int in the first example), because the two are still of unrelated classes. To convert one to the other, the compile would have to inspect the contents to ensure:
+1. that `Table<int,10>` contains only int members and `Table<float,10>` contains only float members.
+2. Both have the same number of data members.
+3. Members correspond one to one, in the same order, so that every int can map to every float member.
+This is something the compiler cannot do. In essence, these are two completely different classes. To convert one type to the other would require a user-defined conversion in either of two classes.
+### Friendships
+A template class can define ordinary classes or functions as friends; nothing changes here:
+```cpp
+template<class T> class Test{
+	T x;
+	public:
+		friend class A;
+		friend int fct(float)
+}
+```
+A friendly function or class of a template is a friend of any instance of that class template.
+

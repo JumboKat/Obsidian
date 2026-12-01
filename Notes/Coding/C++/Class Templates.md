@@ -35,3 +35,17 @@ Point<double> ad(3.5, 2.3);
 
 Class templates can't be precompiled; each typed version is only generated when a call is made for it. The user needs the source of all member functions so that the compiler can generate whatever version they request. With ordinary functions, class declarations are placed in a `.h` file, with the member function definitions placed in a `.cpp`. With class templates, the class declaration and all of its member function definitions are placed in the `.h` file.
 
+Sometimes, a class and its functions may not behave as intended for certain types. For example:
+```cpp
+Point<char> pc(4, 9);
+pc.display(); //4 and 9 are control characters; prints garbage instead of the digits
+```
+We can use specialization to fix this, which defines a specialized class for a specific type.
+
+The template is not limited to basic types. `T` can also be adapted to a user-defined class, but with some restrictions:
+1. The constructor of  `Point` has default arguments `T abs = 0, T ord = 0`. Since 0 is an int, the class type must have a constructor that accepts an int to use it. Otherwise, a compile error occurs.
+2. The line `x = abs` is an assignment of T, and passing `T` by value copies it. If `T` is a class that manages resources (e.g. owns a pointer), it needs a correct copy constructor and `operator=`, else you run into bugs like double deletion.
+
+These requirements are only checked when a class is instantiated. The template itself will compile fine, and an error only occurs when a call is made for `Point<ClassType>`, and the class does not support what the template does with it.
+### Instantiation of a Class Template
+A class template has type parameters and expression parameters, which work the same way they do for [[Function Templates#Type Parameters||function parameters]]. 

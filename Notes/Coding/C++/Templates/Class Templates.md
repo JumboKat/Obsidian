@@ -309,5 +309,18 @@ The `T` from A is directly inherited from A. Each instance of `B` inherits from 
 ##### New Parameters
 ```cpp
 template<class T, class U> class B : public A<T> {...}
+```
+`B` has two parameters but only one matches the base. `U` is new and belongs to `B` alone. All instances of `B`with the same `T` will derive from the same base class `A<T>`, but can be different derived classes (e.g. `B<int, char>`, `B<int, double>`, and `B<int, float>` all derive from `A<int>`).
 
+We can also introduce or remove parameters as we like in the derived class:
+```cpp
+template <class T, class U> class A {...};
+template <class T> class B : public A<T, int>{...}; 
+```
+Here, `B` has fewer parameters than `A` because one of `A`'s arguments is fixed to `int`. We can mix fixing some arguments, passing some through, and adding new ones as we wish.
+#### Examples
+##### Ordinary Class Derived from a Class Template
+```cpp
+#include <iostream>
+using namespace std;
 ```

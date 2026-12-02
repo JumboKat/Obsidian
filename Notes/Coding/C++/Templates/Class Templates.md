@@ -271,5 +271,29 @@ friend int fct(float);
 ```
 This means that:
 - `Point<int>` can access private members of `Test2<int, double>`, but `Point<char>` cannot.
-- `Test2<int, double>` s
-
+- `Test2<int, double>` is *not* friends with `Point<double>` nor `fct(int)`, only the exact substituted versions.
+- Two instances with the same T type will have the same friend class `Point<T>`.
+#### Friendships with Other Templates
+A template can be friends with the template of another class or function:
+```cpp
+template <class T, class U> class Test2 {
+	T x; U y;
+	public:
+		template<class X> friend class Point;
+		template<class X> friend int fct(Point<X>);
+};
+```
+All instances of the `Point` template are friends with any instance of the `Test2` template. Similarly, all instances of the template function `fct` are friends with any instance of `Test2`.
+### Class Templates and Inheritance
+#### Ordinary Class Derived from a Class Template Instance
+If A is a class pattern defined as:
+```cpp
+template<class T> class A{...};
+class B :public A<int>
+```
+Then `B` is a class derived from `A<int>`.
+#### Class Template derived from an Ordinary Class
+If A is an ordinary class:
+```cpp
+template<class T>
+```

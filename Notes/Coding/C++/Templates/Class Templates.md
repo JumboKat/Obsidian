@@ -323,4 +323,5 @@ Here, `B` has fewer parameters than `A` because one of `A`'s arguments is fixed 
 ```cpp
 #include <iostream>
 using namespace std;
+tem
 ```

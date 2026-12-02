@@ -292,8 +292,22 @@ template<class T> class A{...};
 class B :public A<int>
 ```
 Then `B` is a class derived from `A<int>`.
-#### Class Template derived from an Ordinary Class
-If A is an ordinary class:
+#### Class Template Derived from an Ordinary Class
+If A is an ordinary class, then template class B is defined as:
 ```cpp
-template<class T>
+template<class T> class B : public A
+```
+All instances of `B` inherit from `A`.
+#### Class Template Derived from a Class Template
+There are two variations to this, depending on whether the derived class template introduces new parameters or not.
+##### Same Parameters
+```cpp
+template<class T> class A{...}
+template<class T> class B : public A<T> {...}
+```
+The `T` from A is directly inherited from A. Each instance of `B` inherits from its matching instance of `A` (e.g. `B<int>` derives from `A<int>`, `B<char>` derives from `A<char>`, etc.). No two instances of `B` share the same base instance `A`.
+##### New Parameters
+```cpp
+template<class T, class U> class B : public A<T> {...}
+
 ```

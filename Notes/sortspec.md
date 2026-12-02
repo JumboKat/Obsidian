@@ -104,13 +104,18 @@ sorting-spec: |-
   
   target-folder: Obsidian/Notes/Comparch 3
   Lab
-  Parallelism in Common Architectures
+  Parallelism
   Computer Architectures
   Performance
   Caches and Memory
   Real-Time Cores
   Superscalars
   Hardware Multithreading
+  SIMD
+  Single Processor Optimization
+  Multicore
+  High-Level Synthesis in C++
+  AI Accelerators
   target-folder: Obsidian/Notes/Comparch 3/Real-Time Cores
   Real-Time Systems
   Tightly-Coupled Memory (TCM)
@@ -131,5 +136,9 @@ sorting-spec: |-
   Coarse-Grained Multithreading
   Fine-Grained Multithreading
   Simultaneous Multithreading (SMT)
+  target-folder: Obsidian/Notes/Comparch 3/Single Processor Optimization
+  target-folder: Obsidian/Notes/Comparch 3/Multicore
+  target-folder: Obsidian/Notes/Comparch 3/High-Level Synthesis in C++
+  target-folder: Obsidian/Notes/Comparch 3/AI Accelerators
 ---
 

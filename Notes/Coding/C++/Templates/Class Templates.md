@@ -218,6 +218,7 @@ The compiler also cannot convert the types to allow assignment (like float-> int
 3. Members correspond one to one, in the same order, so that every int can map to every float member.
 This is something the compiler cannot do. In essence, these are two completely different classes. To convert one type to the other would require a user-defined conversion in either of two classes.
 ### Friendships
+#### Non-Template Friendships
 A template class can define ordinary classes or functions as friends; nothing changes here:
 ```cpp
 template<class T> class Test{
@@ -228,4 +229,47 @@ template<class T> class Test{
 }
 ```
 A friendly function or class of a template is a friend of any instance of that class template.
+#### Friendships with Template Instances
+A template instance can be made a friend as well, with either effective parameters or type parameters:
+```cpp
+template<class T> class Point{...} // Point template
+template<class T> int fct(T x){...} // fct template
+
+template <class T, class U> class Test1{
+	T x; U y;
+	public:
+		// Point<int> is a friend class to all Test1 instances
+		friend class Point<int> 
+		
+		// int fct(double) function is a friend to all Test1 instances
+		friend int fct(double)
+}
+```
+In this case, effective parameters were provided, and all `Test1` instances will be friends with the same exact class and function.
+
+```cpp
+template<class T, class U> class Test2 {
+	T x;
+	U y;
+	public:
+		friend class Point<T>;
+		friend int fct(U);
+};
+```
+In this case, the friend instances depend on the class instance. They change with each instance of `Test2`, so each will have its own distinct friend classes/functions.
+
+For example, the instance `Test2<int, double>` has the compiler substitute `T=int` and `U=double`, so the declarations become:
+```cpp
+friend class Point<int>;
+friend int fct(double);
+```
+
+`Test2<char, float>` gives:
+```cpp
+friend class Point<char>;
+friend int fct(float);
+```
+This means that:
+- `Point<int>` can access private members of `Test2<int, double>`, but `Point<char>` cannot.
+- `Test2<int, double>` s
 

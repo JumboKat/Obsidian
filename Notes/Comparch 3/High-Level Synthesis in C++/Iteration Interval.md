@@ -1,0 +1,1 @@
+The **iteration interval (II)** is the amount of clock cycles

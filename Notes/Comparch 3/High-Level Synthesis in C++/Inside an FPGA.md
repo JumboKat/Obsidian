@@ -25,3 +25,9 @@ A DSP slice is a hardened MAC unit that performs fast arithmetic that has the in
 
 The DSP only reaches full clock speed with internal registers enabled. A multiply has a latency of 3-4 cycles, but still delivers one output per cycle (due to pipelining), so the loop still has II = 1. DSPs are the scarcest resource on the board.
 ### Block RAM (BRAM)
+![[Pasted image 20261202173422.png|585]]
+BRAM is on-chip memory with two halves each with an independent port. Each has its own address, data in, write enable, clock, and data out. Each half being independent allows for two accesses each cycle.
+
+![[Pasted image 20261202173604.png]]
+While the memory amount is fixed, the shape is configurable. Alongside BRAM, there is also **UltraRAM (URAM)**.
+

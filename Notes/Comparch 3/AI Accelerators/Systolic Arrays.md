@@ -1,0 +1,3 @@
+Ideated in 1982, a **systolic array** is a grid of identical units. Data 'pulses' from neighbour to neighbour each clock cycle (like the contractions of a heart pumping blood, hence the name 'systolic'). The idea died out around the year 2000 when it did not have a practical use case. It was revived with the rise of [[Neural Network Architectures||neural networks]] and are now the basis of every data centre.
+
+Every unit in the grid is a MAC. Inputs in the form of vectors are passed in from the left, with each input vector's entrance staggered by 

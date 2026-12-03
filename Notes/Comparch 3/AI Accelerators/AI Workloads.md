@@ -11,4 +11,10 @@ The biggest cost comes from moving the data rather than the computations themsel
 Thus, AI accelerators follow two main design rules:
 1. Reuse every operand fetched from far away as much as possible.
 2. Shrink operands.
-### MAC Arrays 
+
+From these rules, we get four main optimization techniques behind every AI accelerator:
+1. MAC arrays with data reuse: MACs are side-to-side, each value read from memory is used many times, passed along to each MAC. The classic example of this is the [[Systolic Arrays||systolic array]]. This focuses on making the arithmetic cheap and dense.
+2. Bandwidth: MACs are only useful if memory can deliver data fast enough.
+3. Fewer bits: smaller operands means fewer bytes to move.
+4. [[Sparsity]]: skip work for values that are zero or not needed.
+The last three ideas try to minimize bytes moved per useful operation.

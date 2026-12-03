@@ -42,3 +42,17 @@ In cycle 3, only one MAC unit is in use.
 **Utilization**: The general formula for utilization is $$U=\frac{B}{B+K+N-2}$$
 Increasing the amount of vectors increases the array's PE utilization rate.
 **Reads**: Only four input values were read. Without the array, 8 MACs would need 16 operand reads.
+### Output-Stationary
+Where weight-stationary had each PE preloaded with one weight and outputs passed down during computation, output-stationary passes weights down during computation and has each PE keep one output, which is read after computation is complete. 
+#### Example
+This example uses the same weight matrix and input vectors.
+##### Cycle 0
+![[Pasted image 20261203162322.png|385]]
+- PE(0,0) gets $x_0=5$ from the left and $w_{00}=1$ from above, accumulating $0+1\times 5 = 5$
+##### Cycle 1
+![[Pasted image 20261203162429.png|393]]
+- PE(0,0) receives $x_1=6$ and $w_{10}=3$ and adds the weight $\times$ input to its previous partial sum ($5+3\times 6=23$). With no more inputs and weights coming in, the output $
+- PE(0,1) receives 5 from its neighbour and weight $w_{01}=2$ to accumulate $0+5\times 2=10$.
+- PE(1,0) receives the weight 1 and input $x'_0=7$ to accumulate $0+1\times 7=7$.
+![[Pasted image 20261203162825.png|409]]
+- PE(0,1)

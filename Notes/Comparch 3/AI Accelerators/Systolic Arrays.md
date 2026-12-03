@@ -30,3 +30,10 @@ In cycle 0, row 0 receives $x_0=5$. PE(0,0) computes $0+w_(00)\times x=0+1\times
 - PE(0,1) receives $x'_1=7$ as its input and computes $0+2\times 7=14$.
 - PE(1,0) receives partial sum $p=7$ and input $x'_1=8$ to compute $y'_0=7+3\times 8=31$$, which leaves as an output.
 - In this cycle the array works on both vectors. This is the pipelining.
+##### Cycle 3
+![[Pasted image 20261203155935.png]]
+In cycle 3, only one MAC unit is in use. 
+- PE(1,1) receives the partial sum $p=14$ and input $x'_1=8$ and computes $y'_1=14+4\times 8=46$. With this output leaving the array, the multiply is now complete, with the accumulators holding $y'=(31,46)$.
+
+#### Time and Utilization
+In general, B vectors on a K $\times$ N array takes $T=B+K+N-2$ cycles

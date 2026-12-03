@@ -4,7 +4,7 @@ Every unit in the grid is a MAC. Inputs in the form of vectors are passed in fro
 $$S_1=S0+wx$$
 Or, output sum = input sum + weight times input.
 
-After computation, each MAC unit passes its partial sum to the next neighbour horizontally and vertically. Those receiving it horizontally take the sum as their input, while those receiving it vertically take the sum as the input sum. There are two implementations of the systolic array: **weight-stationary** and **output-stationary**.
+After computation, each MAC unit passes its partial sum downward and the input it received rightward. There are two implementations of the systolic array: **weight-stationary** and **output-stationary**.
 ### Weight-Stationary
 ![[Pasted image 20261203152108.png|572]]
 
@@ -14,5 +14,13 @@ In a weight-stationary systolic array, weights are preloaded to each MAC unit in
 Take a 2 $\times$ 2 weight-stationary systolic array that hold the following weight matrix:
 ![[Pasted image 20261203153007.png|357]]
 With two input vectors $x=(x_0, x_1)=(5,6)$ and $x'=(x'_0,x'_1)=(7,8)$. The array computes:  $$y_n=\sum_{k}x_kw_{kn}=x_0w_{0n}+x_1x_{1n}$$
+Each element of each input vector corresponds to a row in the array. They enter the array in the following order:
 ![[Pasted image 20261203153744.png|505]]
-Each element of each input vector corresponds to a row in the array. 
+##### Cycle 0
+![[Pasted image 20261203153903.png|357]]
+In cycle 0, row 0 receives $x_0=5$. PE(0,0) computes $0+w_(00)\times x=0+1\times 5 = 5$. At the end of the cycle, PE(0,0)'s x register holds 5 (for PE(0,1)) and its p register holds 5 (for PE(1,0)). Only one MAC is used this cycle.
+##### Cycle 1
+![[Pasted image 20261203154457.png]]
+- PE(0,0) receives $x'_0$ and computes $0+1\times 7 = 7$
+- PE(0,1) receives $x=5$ from its left neighbour and computes the first term of $y_1$: $0+2\times 5=10$
+- PE(1,0) receives partial sum $p=5$ from above as well as input $x_1=6$ (now released by the delay register). It computes $5+3\times 6=23$. 

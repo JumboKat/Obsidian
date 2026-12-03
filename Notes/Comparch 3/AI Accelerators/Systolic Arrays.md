@@ -36,4 +36,9 @@ In cycle 3, only one MAC unit is in use.
 - PE(1,1) receives the partial sum $p=14$ and input $x'_1=8$ and computes $y'_1=14+4\times 8=46$. With this output leaving the array, the multiply is now complete, with the accumulators holding $y'=(31,46)$.
 
 #### Time and Utilization
-In general, B vectors on a K $\times$ N array takes $T=B+K+N-2$ cycles
+**Work**: each vector needs $K\times N$ MACs (one per PE). 
+**Time**: In general, B vectors on a K $\times$ N array takes $T=B+K+N-2$ cycles. Each vector is skewed so it reaches the PE at row K, column N at cycle $B+K+N$ (data moves one PE per cycle along the row and partial sums move one PE per cycle down the column).
+
+**Utilization**: The general formula for utilization is $$U=\frac{B}{B+K+N-2}$$
+Increasing the amount of vectors increases the array's PE utilization rate.
+**Reads**: Only four input values were read. Without the array, 8 MACs would need 16 operand reads.

@@ -23,4 +23,10 @@ In cycle 0, row 0 receives $x_0=5$. PE(0,0) computes $0+w_(00)\times x=0+1\times
 ![[Pasted image 20261203154457.png]]
 - PE(0,0) receives $x'_0$ and computes $0+1\times 7 = 7$
 - PE(0,1) receives $x=5$ from its left neighbour and computes the first term of $y_1$: $0+2\times 5=10$
-- PE(1,0) receives partial sum $p=5$ from above as well as input $x_1=6$ (now released by the delay register). It computes $5+3\times 6=23$. 
+- PE(1,0) receives partial sum $p=5$ from above as well as input $x_1=6$ (now released by the delay register). It computes $5+3\times 6=23$. This is the bottom of the array, so $y_0=23$ leaves the array as an output.
+- The value 5 was used twice before leaving at the right edge, while only being read once from the buffer. 3 out of 4 MACs were used this cycle.
+##### Cycle 2
+![[Pasted image 20261203154952.png]]
+- PE(0,1) receives $x'_1=7$ as its input and computes $0+2\times 7=14$.
+- PE(1,0) receives partial sum $p=7$ and input $x'_1=8$ to compute $y'_0=7+3\times 8=31$$, which leaves as an output.
+- In this cycle the array works on both vectors. This is the pipelining.

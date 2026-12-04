@@ -54,7 +54,10 @@ This example uses the same weight matrix and input vectors.
 - PE(0,0) receives $x_1=6$ and $w_{10}=3$ and adds the weight $\times$ input to its previous partial sum ($5+3\times 6=23$). With no more inputs and weights coming in, the output $y_0=23$ is complete, but stays in the PE.
 - PE(0,1) receives 5 from its neighbour and weight $w_{01}=2$ to accumulate $0+5\times 2=10$.
 - PE(1,0) receives the weight 1 and input $x'_0=7$ to accumulate $0+1\times 7=7$.
+##### Cycle 2
 ![[Pasted image 20261203162825.png|409]]
-- PE(0,1) receives input 6 and weight $w_{1,1}=4$ to accumulate $10+4\times 6=34$
+- PE(0,1) receives input 6 and weight $w_{1,1}=4$ to accumulate $10+4\times 6=34$, which is the output value for $y_1$.
 - PE(1,0) receives input $x'_1=8$ and weight 3 to accumulate $7+3\times 8 = 31$, which is the output value for $y'_0$.
-- 
+- PE(1,1) receives input 7 and weight = 2 to accumulate $0+2\times 7=124$.
+##### Cycle 3
+![[Pasted image 20261204145509.png]]

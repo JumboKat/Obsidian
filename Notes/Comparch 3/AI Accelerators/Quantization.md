@@ -1,0 +1,1 @@
+Quantization is a technique of storing values in 8 bits instead of 16 or 32. This means we only need to move half or a quarter of the bytes. This includes storing even 32-bit floating point numbers as integers.

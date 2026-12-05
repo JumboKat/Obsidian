@@ -14,7 +14,7 @@ Thus, AI accelerators follow two main design rules:
 
 From these rules, we get four main optimization techniques behind every AI accelerator:
 1. MAC arrays with data reuse: MACs are side-to-side, each value read from memory is used many times, passed along to each MAC. The classic example of this is the [[Systolic Arrays||systolic array]]. This focuses on making the arithmetic cheap and dense.
-2. Bandwidth: MACs are only useful if memory can deliver data fast enough.
-3. Fewer bits: smaller operands means fewer bytes to move.
+2. [[Peak Throughput and Memory Roof||Bandwidth]]: MACs are only useful if memory can deliver data fast enough.
+3. Fewer bits: smaller operands means fewer bytes to move. This can be achieved with [[Quantization||quantization]].
 4. [[Sparsity]]: skip work for values that are zero or not needed.
 The last three ideas try to minimize bytes moved per useful operation.

@@ -6,7 +6,7 @@ There are four main operations of AI workloads to be accelerated:
 Almost every AI computation boils down to a matrix multiply. So an AI accelerator is, first, a machine for MAC operations and second, a machine for feeding the MACs.
 
 The biggest cost comes from moving the data rather than the computations themselves. Shrinking operand sizes also significantly reduces power.
-![[Pasted image 20261203145709.png|519]]\
+![[Pasted image 20261203145709.png|519]]
 
 Thus, AI accelerators follow two main design rules:
 1. Reuse every operand fetched from far away as much as possible.

@@ -1,1 +1,1 @@
-Google
+Google's **Tensor Processing Unit (TPU)** is an AI accelerator built for neural networks with a large matrix multiply unit with 256 $\times$ 256 = 65536 MAC units

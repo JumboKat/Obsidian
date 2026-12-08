@@ -61,3 +61,7 @@ This example uses the same weight matrix and input vectors.
 - PE(1,1) receives input 7 and weight = 2 to accumulate $0+2\times 7=124$.
 ##### Cycle 3
 ![[Pasted image 20261204145509.png]]
+- PE(1,1) takes input 8 and weight 4 to accumulate $14+4\times 8=46$, the final value for $y'_1$.
+- All four accumulators now hold their final results
+##### Cycles 4-5
+Now the results need to be moved out the bottom. 

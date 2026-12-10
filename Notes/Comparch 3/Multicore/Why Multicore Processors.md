@@ -58,7 +58,7 @@ Despite it being sliced, all threads see memory as one address space. Communicat
 Private cores complicate shared memory:
 - [[Cache coherence||Coherence]]: two cores can hold different values for the same address; requires protocols such as MESI.
 - **Consistency**: in what order do different addresses become available?
-- **Scalability**: broadcasting every write to 200 cores does not scale; solved by [[networks]] and [[interconnects]].
+- **Scalability**: broadcasting every write to 200 cores does not scale; solved by networks and [[interconnects]].
 #### UMA vs. NUMA
 ![[Pasted image 20261118180739.png]]
 NUMA is the modern standard for connecting cores to memory:

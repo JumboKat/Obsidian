@@ -13,4 +13,4 @@ There are 9! = 362,880 arrangements possible, but only half of these are reachab
 A **search tree** records possible paths from the initial state (the root node). Each node represents a state reached along a path, with edges representing actions. Different nodes can represent the same state on different paths. A node can also retain its parent, the action used to reach it, and its path cost.
 
 ![[Pasted image 20261212171029.png]]
-Any state represented by a node is one that has been reached. A **frontier** node is one that has been reached but not expanded yet. 
+Any state represented by a node is one that has been reached. **Expanding** a node means observing all of its successor states. A **frontier** node is one that has been reached but not expanded yet. 

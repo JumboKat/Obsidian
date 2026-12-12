@@ -24,3 +24,8 @@ Let $n'$ be a child of $n$, reached by an action of cost $c$. A **consistent** h
 This also implies admissibility, since $h=0$ at every goal. $f$ never decreases along a path, since every action adds $c$ to $g$ and $h$ can drop by at most $c$. 
 
 Consistency guarantees that the first time A* expands a state, it has already found the cheapest path there.
+### 8-Puzzle Heuristic
+To construct an 8-Puzzle heuristic, we need information about a board that could estimate the number of moves remaining (every move costs 1). On a 3x3 board, a legal move changes the inversion count by 0 or ±2. 
+- **Misplaced tiles** counts the number of tiles that are out of place.
+- **Manhattan distance** sums up how far each tile is from its target position.
+Both exclude the blank, and both are admissible and consistent. 

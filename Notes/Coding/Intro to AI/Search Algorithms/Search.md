@@ -5,3 +5,8 @@ A search problem consists of a collection of **states** called the **state space
 A **path** is a sequence of states connected by actions. A **solution** is a path connecting the initial to the goal state. The **optimal solution** is the lowest cost among all solutions.
 ### 8-Puzzle
 ![[Pasted image 20261212165821.png]]
+The 8-puzzle problem consists of a board of 9 tile spaces, 8 of which are occupied by tiles numbered 0-8, with the last being a free spot. The goal is to organize the tiles into numerical order through a series swaps between the free tile and an adjacent one. The path would be a sequence of actions (e.g. left, left, up). Only certain moves are possible at each state.
+
+There are 9! = 362,880 arrangements possible, but only half of these are reachable from a fixed initial state. An 8-puzzle board is solvable if it has the same **inversion parity** as the goal state. An inversion is a pair of numbered tiles that are in the wrong order relative to each other, when reading the boar as a one-dimensional sequence. Since the goal state has zero inversions, its parity is even. 
+### Search Tree
+A **search tree** records possible paths from the initial state. Each node represents a state reached along a path, with edges representing actions. Different nodes can represent the same state on different paths. A node can also rea

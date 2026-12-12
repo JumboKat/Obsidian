@@ -23,4 +23,4 @@ At every goal, admissibility gives $h(G)=0$. If no solution exists, then the tru
 Let $n'$ be a child of $n$, reached by an action of cost $c$. A **consistent** heuristic satisfies the **triangle inequality** for every such step:$$h(n)\leq c+h(n')$$
 This also implies admissibility, since $h=0$ at every goal. $f$ never decreases along a path, since every action adds $c$ to $g$ and $h$ can drop by at most $c$. 
 
-Consistency guarantees that the first time A* expands a state, it 
+Consistency guarantees that the first time A* expands a state, it has already found the cheapest path there.

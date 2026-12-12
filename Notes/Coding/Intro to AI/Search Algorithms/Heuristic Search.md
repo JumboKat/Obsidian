@@ -7,6 +7,13 @@ For a search node $n$ representing state $s$:
 
 **Greedy best-first** search selects the path with the lowest estimated cost to the goal $h$ (f = h). **Uniform-cost** prioritizes the cheapest path so far $g$. **A\*** balances both ($f=g+h$). 
 ### A* Search
-In A* search, the frontier is a **priority queue** `heapq`. States in the queue are evaluated by the function $f$. We pop the smallest entry as the next state. Additionally, we keep a dictionary of the cheapest paths from the initial to each state discovered so far in `best_g[state]`. When a state is expanded, any discovered states that have already been discovered *and* have a worse f than the path in the dictionary is ignored and not placed in the frontier. 
+In A* search, the frontier is a **priority queue** `heapq`. States in the queue are evaluated by the function $f$. We pop the smallest entry as the next state. Additionally, we keep a dictionary of the cheapest paths from the initial to each state discovered so far in `best_g[state]`. When a state is expanded, any discovered states that have already been discovered *and* have a worse g than the path in the dictionary are skipped and not placed in the frontier. 
 
-Even when a final state is found (*h=0*)
+Even when a final state is found ($h=0$), it is not immediately returned; instead it is simply added to the heap. The search continues if there are states with a smaller $f$, as there is a possibility for a shorter path to be found.
+### Heuristic Properties
+A heuristic is **admissible** if $h$ never overestimates the true remaining cost. An overestimate can make a cheap solution look unattractive and be skipped, causing A* to return a more expensive one. Admissibility guarantees that the optimal solution is returned. In other words, the algorithm is **cost optimal**. For A* graph search, this means:
+- an admissible heuristic.
+- best-cost updates and reopening.
+- a goal test on a current minimum-f entry.
+
+At every goal, admissibility gives $h(G)=0$. If no solution exists, then the true remaining cost is infinite. 

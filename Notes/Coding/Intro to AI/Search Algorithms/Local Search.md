@@ -27,4 +27,12 @@ From a current solution, we can create a **neighbouring solution** by making a s
 A swap exchanges the positions of two different cities in a tour. This changes at most four tour edges (three if the two swapped cities are adjacent, as they share an edge). 
 ##### Inversion
 Inversion means selecting an inclusive segment of cities between two positions and reversing the order of all cities within the selected range. The internal edges are reversed but the relative order is preserved, so the cost is unchanged. Only the two edges at the edges of the segment change the total cost. 
-### Tuning
+### Temperature Calibration
+When picking an initial temperature $T_0$, we first must know the size of positive cost changes $\Delta E$, as T only works relative to them.
+
+To find the size of positive cost changes:
+1. Start from an initial tour and propose many random moves without taking them.
+2. Sample the moves with positive cost changes.
+3. calibrate $T_0$ so that their average acceptance probability hits a target, such as 60%.
+### Geometric Cooling
+After each move, we reduce the temperature by multiplying it by a factor $

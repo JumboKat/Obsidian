@@ -14,6 +14,12 @@ A GA follows this basic loop:
 6. If not done, repeat from step 2.
 ### 0/1 Knapsack Problem
 The **0/1 knapsack problem** requires maximizing total value by picking items with defined weights and values without breaching a fixed weight capacity. Each item must either be fully included (1) or excluded (0).
-#### GA Implementation
+
 ![[Pasted image 20261213183902.png]]
 The simplest representation of a **chromosome** (state) is an array of size n, with each element representing an item with a 1 (included) or 0 (excluded).
+#### Population
+Population size controls how many candidates are retained simultaneously. A larger population can have more variance but also cost more evaluations per generation. Initializing a a population is also an issue. One that is entirely randomly generated will have many candidates that are infeasible. We can enforce a feasibility check, or guide initialization by only generating feasible initial candidates.
+#### Fitness
+Fitness is the score that tells GA how good each candidate is. Within capacity, the fitness is simply equal to the total value. What is more difficult is assigning an appropriate fitness penalty to candidates that exceed the weight limit. Generally, we want penalty to scale with the amount of excess weight. In this example, we define the fitness function as:
+$$fitness=total\ value-10\times excess\ weight$$
+We cannot just give overweight candidates a fitness of 0.

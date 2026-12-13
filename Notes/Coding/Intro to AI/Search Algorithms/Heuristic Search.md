@@ -31,3 +31,6 @@ To construct an 8-Puzzle heuristic, we need information about a board that could
 Both exclude the blank, and both are admissible and consistent. However, for every reachable state, with the blank excluded:
 $$h_{misplaced}(s)\leq h_{Manhattan}(s)\leq h^*(s)$$
 Misplaced tiles only tells us whether a tile is wrong, while Manhattan also tells us its distance, and is a much more informative heuristic. Thus, it outperforms misplaced tiles by a wide margin.
+
+- A more informed heuristic doesn't guarantee faster runtime, nor fewer expansions, on every board.
+- Admissibility alone isn't enough if your implementation p

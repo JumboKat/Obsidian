@@ -28,4 +28,6 @@ Consistency guarantees that the first time A* expands a state, it has already fo
 To construct an 8-Puzzle heuristic, we need information about a board that could estimate the number of moves remaining (every move costs 1). On a 3x3 board, a legal move changes the inversion count by 0 or ±2. 
 - **Misplaced tiles** counts the number of tiles that are out of place.
 - **Manhattan distance** sums up how far each tile is from its target position.
-Both exclude the blank, and both are admissible and consistent. 
+Both exclude the blank, and both are admissible and consistent. However, for every reachable state, with the blank excluded:
+$$h_{misplaced}(s)\leq h_{Manhattan}(s)\leq h^*(s)$$
+Misplaced tiles only tells us whether a tile is wrong, while Manhattan also tells us its distance, and is a much more informative heuristic. Thus, it outperforms misplaced tiles by a wide margin.

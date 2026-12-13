@@ -11,7 +11,9 @@ For minimization, **simulated annealing** accepts improvements and sometimes all
 Pick a random neighbour. Take $\Delta E=$ new cost - current cost.
 - If ΔE ≤ 0, accept the candidate.
 - Otherwise, accept it with probability $e^{\frac{-\Delta E}{T}}$
-A high temperature T allows for exploration by accepting many bad moves, while a low T is greedy, mostly only accepting better moves. We keep the best solution, since there is a possibility of a higher cost after accepting a move. 
+A high temperature T allows for exploration by accepting many bad moves. **Exploration** means trying alternatives that may lead to different regions of the search space.
+
+Allow T is greedy, mostly only accepting better moves (exploitation). **Exploitation** means using the the available objective values to favour improvements (use what we know works). We keep the best solution, since there is a possibility of a higher cost after accepting a move. 
 
 On an infinite search, the probability of finding the global optimum approaches 1. On a finite budget, optimality is never guaranteed.
 ### Traveling Salesman Problem (TSP)
@@ -19,3 +21,10 @@ The **Traveling Salesman Problem (TSP)** is a classic optimization problem that 
 
 ![[Pasted image 20261213174908.png|380]]
 A tour can be represented by an array of the cities' indices, with the order of the array giving the sequence of city visits; it is implied that we return to the first city at the end. We fix city 0 as the initial to remove rotational duplicates (rotating the tour doesn't change the sequence)
+#### Neighbouring Solutions
+From a current solution, we can create a **neighbouring solution** by making a single, small change. There are two ways to do this: swapping two cities, and reversing a segment. Both moves preserve feasibility (produce valid tours).
+##### Swap
+A swap exchanges the positions of two different cities in a tour. This changes at most four tour edges (three if the two swapped cities are adjacent, as they share an edge). 
+##### Inversion
+Inversion means selecting an inclusive segment of cities between two positions and reversing the order of all cities within the selected range. The internal edges are reversed but the relative order is preserved, so the cost is unchanged. Only the two edges at the edges of the segment change the total cost. 
+### Tuning

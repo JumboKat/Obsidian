@@ -16,3 +16,6 @@ A high temperature T allows for exploration by accepting many bad moves, while a
 On an infinite search, the probability of finding the global optimum approaches 1. On a finite budget, optimality is never guaranteed.
 ### Traveling Salesman Problem (TSP)
 The **Traveling Salesman Problem (TSP)** is a classic optimization problem that seeks the shortest possible route for a salesman to visit a set of cities, returning to the origin city only after having visited each city exactly once. As the number of cities increases, the number of possible tours (route combinations) explodes, making finding the optimal path a challenge.
+
+![[Pasted image 20261213174908.png|380]]
+A tour can be represented by an array of the cities' indices, with the order of the array giving the sequence of city visits; it is implied that we return to the first city at the end. We fix city 0 as the initial to remove rotational duplicates (rotating the tour doesn't change the sequence)

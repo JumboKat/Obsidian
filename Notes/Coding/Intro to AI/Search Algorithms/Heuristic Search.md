@@ -25,6 +25,7 @@ This also implies admissibility, since $h=0$ at every goal. $f$ never decreases 
 
 Consistency guarantees that the first time A* expands a state, it has already found the cheapest path there.
 ### 8-Puzzle Heuristic
+
 To construct an 8-Puzzle heuristic, we need information about a board that could estimate the number of moves remaining (every move costs 1). On a 3x3 board, a legal move changes the inversion count by 0 or ±2. 
 - **Misplaced tiles** counts the number of tiles that are out of place.
 - **Manhattan distance** sums up how far each tile is from its target position.
@@ -32,5 +33,7 @@ Both exclude the blank, and both are admissible and consistent. However, for eve
 $$h_{misplaced}(s)\leq h_{Manhattan}(s)\leq h^*(s)$$
 Misplaced tiles only tells us whether a tile is wrong, while Manhattan also tells us its distance, and is a much more informative heuristic. Thus, it outperforms misplaced tiles by a wide margin.
 
+![[Pasted image 20261212191323.png]]
+
 - A more informed heuristic doesn't guarantee faster runtime, nor fewer expansions, on every board.
-- Admissibility alone isn't enough if your implementation p
+- With $h=0$, A* devolves to uniform-cost search (only $g$ plays a factor). With unit costs (=1) it finds the same solution cost as BFS, though expansion order can differ.

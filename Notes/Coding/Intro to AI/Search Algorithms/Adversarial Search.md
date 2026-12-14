@@ -31,4 +31,13 @@ Pitting minimax against minimax results in the following:
 
 The guarantee avoids defeat and holds against any legal play by the opponent, but doesn't secure a particular win rate. 
 ### Alpha-Beta Pruning
-Full search can become expensive; a full tree has approximately $O(b^d)$ nodes, with branchin factor b and depth d. **Alpha-Beta pruning** exploits the fact that an unfinished branch can already contain enough information to be ruled out. This algorithm skips 
+Full search can become expensive; a full tree has approximately $O(b^d)$ nodes, with branchin factor b and depth d. **Alpha-Beta pruning** exploits the fact that an unfinished branch can already contain enough information to be ruled out. This algorithm skips work that cannot affect the ancestor's choice using alternatives found elsewhere:
+#### Example
+![[Pasted image 20261214174040.png|589]]
+We start out with an empty tree; none of the node's scores are known. We start discovering the leaf nodes and work our way up.
+
+![[Pasted image 20261214174150.png]]
+We discover -1 and 3. Since b is a maximizing node, it computes to max(-1,3) = 3. Then, we discover the next leaf 5. Like b, c is a maximizing node, so it is *at least* 5. The ancestor node, a, is a minimizing node, meaning it will have to choose min(b, c). Since 3 is already smaller than 5, a will choose node b regardless of the value of leaf node d. Thus, we are allowed to skip it because it has no effect on its ancestor a's choice.
+
+![[Pasted image 20261214174558.png|563]]
+We move on to the next two leaf nodes and compute max(-6, -4) = -4. Now, we have enough information to determine node a. Since c is a minimizing node, it cannot choose a value greater than -4, while a is a maximizing node, and with b = 3, a chooses b. Thus, we can work out the choice without having to evaluate 

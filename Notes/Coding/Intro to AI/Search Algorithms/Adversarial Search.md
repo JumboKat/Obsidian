@@ -12,7 +12,7 @@ From an initially-empty board, a draw always happens if both players play optima
 
 ### Minimax
 ![[Pasted image 20261214164927.png|500]]
-Player 1 chooses A or B; Player 2 then chooses C or D. Leaf scores are from Player 1's perspective; Player 1 maximizes, while Player 2 minimizes. Player 1 wants a higher final score, while Player 2 wants a lower score since the game is zero-sum. Player 1 cannot choose the terminal leaf directly.
+The example above shows [[Monte Carlo Tree Search]]. Player 1 chooses A or B; Player 2 then chooses C or D. Leaf scores are from Player 1's perspective; Player 1 maximizes, while Player 2 minimizes. Player 1 wants a higher final score, while Player 2 wants a lower score since the game is zero-sum. Player 1 cannot choose the terminal leaf directly.
 
 **Minimax** is an algorithm that assumes the opponent will make the optimal move, and chooses the best worst outcome. In the example above, Player 1 will choose A since it has a best worst-case of 3 (assuming Player 2 picks C). Picking B would mean Player 2 picks D which gives Player 1 a score of 1 rather than 3. A guarantees min(3,5) = 3; B guarantees min(2,1) = 1. It is also possible that Player 2 makes a mistake and picks D after A, allowing Player 1 to receive 5 instead. Minimax does not require the opponent to run the same algorithm. It protects against the strongest reply.
 #### Example
@@ -65,3 +65,6 @@ We evaluate the minimizing parent node to 3. The root node, which is a maximizin
 ### Minimaxing vs. Pruning
 ![[Pasted image 20261214181558.png]]
 On tic-tac-toe, both minimax and alpha-beta pruning return the same move; the game is always a draw with optimal play by both sides. However, alpha-beta performed substantially less work than minimaxing. Changing move over can change the number of visited nodes (an optimal move can be returned earlier), but does not change the return value itself.
+### Larger Games
+A game tree grows exponentially with depth ($O(b^d)$), so full search becomes impractical, even with alpha-beta pruning. Instead, we set a depth limit and use it as the basis for an estimate of the whole true.
+

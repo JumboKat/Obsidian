@@ -1,0 +1,1 @@
+When a game tree is too big to search fully, even [[Adversarial Search#Alpha-Beta Pruning||alpha-beta pruning]] needs to limit its work. **Monte Carlo Tree Search (MCTS)** uses estimates based on several sampled continuations to help guide its search.

@@ -49,3 +49,4 @@ After selection comes crossover, which means producing offspring candidates usin
 **Elitism** is a GA strategy that allows a few of the fittest individuals of the current generation to survive into the next generation. Roulette selection doesn't guarantee that the best candidates are chosen, so elitism helps to preserve high fitness in the population. Feasibility is also not guaranteed, so GA also keeps a separate memory of the best valid solution found so far.
 #### One Seeded Run
 ![[Pasted image 20261213192127.png|461]]
+### Representations

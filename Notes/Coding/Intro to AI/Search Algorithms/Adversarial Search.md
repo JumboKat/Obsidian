@@ -40,4 +40,19 @@ We start out with an empty tree; none of the node's scores are known. We start d
 We discover -1 and 3. Since b is a maximizing node, it computes to max(-1,3) = 3. Then, we discover the next leaf 5. Like b, c is a maximizing node, so it is *at least* 5. The ancestor node, a, is a minimizing node, meaning it will have to choose min(b, c). Since 3 is already smaller than 5, a will choose node b regardless of the value of leaf node d. Thus, we are allowed to skip it because it has no effect on its ancestor a's choice.
 
 ![[Pasted image 20261214174558.png|563]]
-We move on to the next two leaf nodes and compute max(-6, -4) = -4. Now, we have enough information to determine node a. Since c is a minimizing node, it cannot choose a value greater than -4, while a is a maximizing node, and with b = 3, a chooses b. Thus, we can work out the choice without having to evaluate 
+We move on to the next two leaf nodes and compute max(-6, -4) = -4. Now, we have enough information to determine node a. Since c is a minimizing node, it cannot choose a value greater than -4, while a is a maximizing node, and with b = 3, a chooses b. Thus, we can work out the choice without having to evaluate the right child of c and its descendants.
+
+The root here achieved the same minimax value and optimal move, while traversing fewer nodes by skipping nodes irrelevant to ancestor choices.
+#### Algorithm
+- **Alpha** $\alpha$ is the best option MAX already has.
+- **Beta** $\beta$ is the best option MIN already has.
+- Initialize the root with $\alpha=-∞$ and $\beta=∞$ 
+We carry these two numbers down the tree. At each node, look at the children one at a time.
+1. Pass the current $\alpha$ and $\beta$ down to the child.
+2. Get the child's value back.
+3. At a MAX node, raise $\alpha$ if the value is higher. At a MIN node, lower $\beta$ if it is lower. 
+4. If $\alpha \geq \beta$, skip the remaining children.
+##### Walkthrough
+Below is an example walkthrough of this algorithm:
+![[Pasted image 20261214175737.png|608]]
+We start from the root node, passing down  

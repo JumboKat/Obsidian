@@ -12,7 +12,7 @@ A GA follows this basic loop:
 4. Combine parents (crossover).
 5. Make random changes (mutation).
 6. If not done, repeat from step 2.
-### 0/1 Knapsack Problem
+#### 0/1 Knapsack Problem
 The **0/1 knapsack problem** requires maximizing total value by picking items with defined weights and values without breaching a fixed weight capacity. Each item must either be fully included (1) or excluded (0).
 
 ![[Pasted image 20261213183902.png]]
@@ -49,4 +49,11 @@ After selection comes crossover, which means producing offspring candidates usin
 **Elitism** is a GA strategy that allows a few of the fittest individuals of the current generation to survive into the next generation. Roulette selection doesn't guarantee that the best candidates are chosen, so elitism helps to preserve high fitness in the population. Feasibility is also not guaranteed, so GA also keeps a separate memory of the best valid solution found so far.
 #### One Seeded Run
 ![[Pasted image 20261213192127.png|461]]
-### Representations
+#### Representations
+A candidate solution's encoding scheme (representation) affects the way the GA can work with it. For example, the knapsack problem is represented by a binary encoding, where 1 means include an item and 0 means exclude. A TSP candidate is represented by a permutation, where each element in the array corresponds to a unique city. The format enforces specific constraints. For instance, mutation in the TSP by changing one city could completely invalidate the candidate, while swapping is safe since it only changes what is already there. Therefore, choose the encoding first, then pick crossover and mutation methods that agree with it.
+#### Tournament Selection
+An alternative to roulette wheel, **tournament selection** is a selection method that randomly selects k individuals and keeps the best one among them as a parent. Larger tournaments (larger k) exert higher selection pressure that favours high scorers more strongly, at the risk of losing diversity.
+
+Unlike roulette wheel, winners are selected by relative ranking, so negative or zero fitness values pose no issues. We can also repeat tournaments to select an individual more than once. Making the tournament size equal to the population size means only the best fitness wins, which can greatly reduce variation.
+![[Pasted image 20261213200943.png]]
+#### Uniform Crossover

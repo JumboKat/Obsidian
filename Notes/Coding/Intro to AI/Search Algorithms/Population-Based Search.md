@@ -17,8 +17,12 @@ The **0/1 knapsack problem** requires maximizing total value by picking items wi
 
 ![[Pasted image 20261213183902.png]]
 The simplest representation of a **chromosome** (state) is an array of size n, with each element representing an item with a 1 (included) or 0 (excluded).
-#### Population
-Population size controls how many candidates are retained simultaneously. A larger population can have more variance but also cost more evaluations per generation. Initializing a a population is also an issue. One that is entirely randomly generated will have many candidates that are infeasible. We can enforce a feasibility check, or guide initialization by only generating feasible initial candidates.
+### Population
+Population size controls how many candidates are retained simultaneously. A larger population can have more variance but also cost more evaluations per generation. On a fixed evaluation budget, this means fewer generations.
+
+Initializing a a population is also an issue. One that is entirely randomly generated will have many candidates that are infeasible. We can enforce a feasibility check, or guide initialization by only generating feasible initial candidates.
+
+
 #### Fitness
 Fitness is the score that tells GA how good each candidate is. Within capacity, the fitness is simply equal to the total value. What is more difficult is assigning an appropriate fitness penalty to candidates that exceed the weight limit. Generally, we want penalty to scale with the amount of excess weight. In this example, we define the fitness function as:
 $$fitness=total\ value-10\times excess\ weight$$
@@ -43,7 +47,7 @@ An alternative to roulette wheel, **tournament selection** is a selection method
 Unlike roulette wheel, winners are selected by relative ranking, so negative or zero fitness values pose no issues. We can also repeat tournaments to select an individual more than once. Making the tournament size equal to the population size means only the best fitness wins, which can greatly reduce variation.
 ![[Pasted image 20261213200943.png]]
 ### Crossover
-After selection comes crossover, which means producing offspring candidates using the attributes of two parents. **Crossover rate** determines how often crossover is applied to candidates.
+After selection comes crossover, which means producing offspring candidates using the attributes of two parents. **Crossover rate** determines how often crossover is applied to candidates. A higher crossover (and mutation) rate can lead to more variation, but may disrupt useful combinations.
 #### Single-Point Crossover
 ![[Pasted image 20261213190901.png|418]]
 ![[Pasted image 20261213191130.png|420]]
@@ -51,13 +55,20 @@ After selection comes crossover, which means producing offspring candidates usin
 #### Uniform Crossover
 For the 0/1 knapsack problem, item ordering usually does not matter. **Uniform crossover** independently mixes genes. We apply a random binary mask (assign each element a 1 or 0) that determines which positions to exchange with the opposite parent. If the mask is 1, the genes are swapped. If it is 0, the child keeps its own parent's gene.
 #### Order-1 Crossover (OX1)
-In the TSP, ordinary crossover does not work, since child candidates can end up with duplicate cities. Instead, use a **circular fill order-1 crossover**. In each child, randomly select a segment from the parent to preserve. Then, fill in the rest of the posi
+In the TSP, ordinary crossover does not work, since child candidates can end up with duplicate cities. Instead, use a **circular fill order-1 crossover**. In each child, randomly select a segment from the parent to copy. Then, fill in the rest of the positions in circular order from the other parent starting from the end of the segment and wrapping around to the beginning. Skip the cities that are already in the copy.
 #### Mutation
 ![[Pasted image 20261213191302.png|460]]
-**Mutation** randomizes the elements in each candidate based on a defined mutation rate. In this problem, each individual bit has a chance of flipping.
+**Mutation** randomizes the elements in each candidate based on a defined mutation rate. In the 0/1 knapsack problem, each individual bit has a chance of flipping. 
 #### Elitism
 **Elitism** is a GA strategy that allows a few of the fittest individuals of the current generation to survive into the next generation. Roulette selection doesn't guarantee that the best candidates are chosen, so elitism helps to preserve high fitness in the population. Feasibility is also not guaranteed, so GA also keeps a separate memory of the best valid solution found so far.
 #### One Seeded Run
 ![[Pasted image 20261213192127.png|461]]
-#### Representations
-A candidate solution's encoding scheme (representation) affects the way the GA can work with it. For example, the knapsack problem is represented by a binary encoding, where 1 means include an item and 0 means exclude. A TSP candidate is represented by a permutation, where each element in the array corresponds to a unique city. The format enforces specific constraints. For instance, mutation in the TSP by changing one city could completely invalidate the candidate, while swapping is safe since it only changes what is already there. Therefore, choose the encoding first, then pick crossover and mutation methods that agree with it.
+### Representations
+A candidate solution's encoding scheme (representation) affects the way the GA can work with it. For example, the knapsack problem is represented by a binary encoding, where 1 means include an item and 0 means exclude. A TSP candidate is represented by a permutation, where each element in the array corresponds to a unique city. The format enforces specific constraints. For instance, mutation in the TSP by changing one city could completely invalidate the candidate, while swapping is safe since it only changes what is already there. Therefore, choose the encoding first, then pick crossover and mutation methods that agree with it. For instance, on the TSP, GA instead uses swap or inversion as its mutation.
+### Controlled Comparisons
+When comparing configurations:
+1. Change one setting relative to a reference configuration
+2. Use the same instances, seeds and budget, unless the budget is the factor being studied.
+3. Report typical results, variability, and the best result.
+4. Interpret improvement *alongside* population diversity.
+5. Choose settings based

@@ -20,4 +20,15 @@ Player 1 chooses A or B; Player 2 then chooses C or D. Leaf scores are from Play
 ![[Pasted image 20261214170626.png]]
 To make a decision, apply minimax from the bottom up. When it is our turn, we want to select the max value (gray). When it is the opponent's turn, we need to prepare for the worst value. For instance, node d represents a choice on Player 1's turn, so it gives max(-1,3) = 3. Node b is a choice on Player 2's turn, so it evaluates to min(3,5) = 3. Eventually, a simplifies to max(3,-4) = 3, giving us the optimal path of a→b→d→i. 
 
-Minimax guarantees no losses; it does not give an always-win guarantee.
+Minimax guarantees no losses; it does not give an always-win guarantee. If we set the opponent to a random algorithm, the following is the resulting score:
+![[Pasted image 20261214173133.png]]
+
+If we set Player 1 to random and Player 2 as the minimax, this is what results after 1000 games:
+![[Pasted image 20261214173156.png]]
+
+Pitting minimax against minimax results in the following:
+![[Pasted image 20261214173402.png]]
+
+The guarantee avoids defeat and holds against any legal play by the opponent, but doesn't secure a particular win rate. 
+### Alpha-Beta Pruning
+Full search can become expensive; a full tree has approximately $O(b^d)$ nodes, with branchin factor b and depth d. **Alpha-Beta pruning** exploits the fact that an unfinished branch can already contain enough information to be ruled out. This algorithm skips 

@@ -55,4 +55,7 @@ We carry these two numbers down the tree. At each node, look at the children one
 ##### Walkthrough
 Below is an example walkthrough of this algorithm:
 ![[Pasted image 20261214175737.png|608]]
-We start from the root node, passing down  
+We start from the root node with $\alpha=-∞$ and $\beta=∞$. We look at each of its children, one at a time, passing these numbers down starting with the left child. We repeat this process until we reach a node with no children (a leaf node). This node scores -1, so we return this score to its parent. The parent is a MAX node, so we update $\alpha = -1$. Then we explore the right child, which returns a score of 3. Since this is greater than the current alpha, we update it so that $\alpha=3$.
+
+![[Pasted image 20261214180129.png]]
+With all children evaluated, we return this node's score of 3 to its parent. The parent is a MIN node, so we set $\beta=3$. Then we start exploring the right child, passing down $\alpha=-∞$ and $\beta=3$. Its left child returns a score of 5 and we update alpha accordingly. Now, since $\alpha\geq\beta$, we can skip the remaining child node since the minimizer parent has a better (lower) option ($\beta$) than alpha. 

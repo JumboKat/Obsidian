@@ -18,11 +18,9 @@ The **0/1 knapsack problem** requires maximizing total value by picking items wi
 ![[Pasted image 20261213183902.png]]
 The simplest representation of a **chromosome** (state) is an array of size n, with each element representing an item with a 1 (included) or 0 (excluded).
 ### Population
-Population size controls how many candidates are retained simultaneously. A larger population can have more variance but also cost more evaluations per generation. On a fixed evaluation budget, this means fewer generations.
+Population size controls how many candidates are retained simultaneously. A larger population can have more variance but also cost more evaluations per generation. On a fixed evaluation budget, this means fewer generations. A bigger population isn't always better.
 
 Initializing a a population is also an issue. One that is entirely randomly generated will have many candidates that are infeasible. We can enforce a feasibility check, or guide initialization by only generating feasible initial candidates.
-
-
 #### Fitness
 Fitness is the score that tells GA how good each candidate is. Within capacity, the fitness is simply equal to the total value. What is more difficult is assigning an appropriate fitness penalty to candidates that exceed the weight limit. Generally, we want penalty to scale with the amount of excess weight. In this example, we define the fitness function as:
 $$fitness=total\ value-10\times excess\ weight$$
@@ -71,4 +69,7 @@ When comparing configurations:
 2. Use the same instances, seeds and budget, unless the budget is the factor being studied.
 3. Report typical results, variability, and the best result.
 4. Interpret improvement *alongside* population diversity.
-5. Choose settings based
+
+Diversity is useful when it helps find better solutions; high diversity alone does not mean better performance.
+
+A single run can converge to poor candidates. An independent restart allows us to examine other initial populations, at the cost of a whole run. The **best of r runs** uses r times the budget of one run.

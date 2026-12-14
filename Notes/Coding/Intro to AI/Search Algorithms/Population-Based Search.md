@@ -39,5 +39,12 @@ Disadvantages:
 #### Single-Point Crossover
 After selection comes crossover, which means producing offspring candidates using the attributes of two parents. 
 
-![[Pasted image 20261213190901.png]]
-**Single-point crossover** chooses a randomly-selected crossover point. Each parent is cut into two segments along this point, and an offspring candidate combines a prefix from one parent with the suffix of the other. The other offspring receives the remaining two pieces.
+![[Pasted image 20261213190901.png|418]]
+![[Pasted image 20261213191130.png|420]]
+**Single-point crossover** chooses a randomly-selected crossover point. Each parent is cut into two segments along this point. Then, swap the resulting pieces of the two parents to generate two new candidates.
+#### Mutation
+![[Pasted image 20261213191302.png|460]]
+**Mutation** randomizes the elements in each candidate based on a defined mutation rate. In this problem, each individual bit has a chance of flipping.
+#### Elitism
+**Elitism** is a GA strategy that allows a few of the fittest individuals of the current generation to survive into the next generation. Roulette selection doesn't guarantee that the best candidates are chosen, so elitism helps to preserve high fitness in the population. Feasibility is also not guaranteed, so GA also keeps a separate memory of the best valid solution found so far.
+

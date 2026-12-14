@@ -18,4 +18,4 @@ Player 1 chooses A or B; Player 2 then chooses C or D. Leaf scores are from Play
 #### Example
 
 ![[Pasted image 20261214170626.png]]
-To make a decision, apply minimax from the bottom up for the nodes that we have choices on (gray). Node d gives max(-1,3) = 3
+To make a decision, apply minimax from the bottom up. When it is our turn, we want to select the max value (gray). When it is the opponent's turn, we need to prepare for the worst value. For instance, node d represents a choice on Player 1's turn, so it gives max(-1,3) = 3. Node b is a choice on Player 2's turn, so it evaluates to min(3,5) = 3. Eventually, a simplifies to max(3,-4) = 3, giving us the optimal path of a→b→d→i. 

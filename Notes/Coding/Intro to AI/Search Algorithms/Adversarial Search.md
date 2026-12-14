@@ -59,3 +59,9 @@ We start from the root node with $\alpha=-∞$ and $\beta=∞$. We look at each 
 
 ![[Pasted image 20261214180129.png]]
 With all children evaluated, we return this node's score of 3 to its parent. The parent is a MIN node, so we set $\beta=3$. Then we start exploring the right child, passing down $\alpha=-∞$ and $\beta=3$. Its left child returns a score of 5 and we update alpha accordingly. Now, since $\alpha\geq\beta$, we can skip the remaining child node since the minimizer parent has a better (lower) option ($\beta$) than alpha. 
+
+![[Pasted image 20261214180938.png]]
+We evaluate the minimizing parent node to 3. The root node, which is a maximizing node, updates the alpha to 3. Now we traverse the right subtree from the root, passing down $\alpha=3$ and $\beta=∞$. The left child returns -4, which updates the minimizing parent's $\beta=-4$. Since alpha is greater than beta, we can skip the right child (**prune** it), since the maximizing root already has a better choice of 3.
+### Minimaxing vs. Pruning
+![[Pasted image 20261214181558.png]]
+On tic-tac-toe, both minimax and alpha-beta pruning return the same move; the game is always a draw with optimal play by both sides. However, alpha-beta performed substantially less work than minimaxing. Changing move over can change the number of visited nodes (an optimal move can be returned earlier), but does not change the return value itself.

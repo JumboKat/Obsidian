@@ -8,8 +8,14 @@ In a zero-sum game, one player's scoring is the other player's loss. In tic-tac-
 The **transition function** describes the rules: $T(s,a)$ is the successor after legal action $a$. A **policy** chooses a legal action. The transition function is part of the problem definition, while a policy is part of its solution.
 
 From an initially-empty board, a draw always happens if both players play optimally. Only a mistake by an opponent makes a win possible. A tic-tac-toe board has 9 squares each with three possible contents (X, O, or empty), which makes $3^9=19,683$ possible raw boards. Legal play (alternating players that start with X and stops as soon as someone wins or the board is full) reaches 5,478 positions and produces 255,168 complete move sequences. A sequence is different than a position since several paths can reach the same board.
+![[Pasted image 20261214170015.png|485]]
+
 ### Minimax
 ![[Pasted image 20261214164927.png|500]]
 Player 1 chooses A or B; Player 2 then chooses C or D. Leaf scores are from Player 1's perspective; Player 1 maximizes, while Player 2 minimizes. Player 1 wants a higher final score, while Player 2 wants a lower score since the game is zero-sum. Player 1 cannot choose the terminal leaf directly.
 
-**Minimax** is an algorithm that assumes the opponent will make the optimal move, and chooses the best worst outcome. In the example above, Player 1 will choose A since it has a best worst-case of 3 (assuming Player 2 picks C). Picking B would mean Player 2 picks D which gives Player 1 a score of 1 rather than 3.
+**Minimax** is an algorithm that assumes the opponent will make the optimal move, and chooses the best worst outcome. In the example above, Player 1 will choose A since it has a best worst-case of 3 (assuming Player 2 picks C). Picking B would mean Player 2 picks D which gives Player 1 a score of 1 rather than 3. A guarantees min(3,5) = 3; B guarantees min(2,1) = 1. It is also possible that Player 2 makes a mistake and picks D after A, allowing Player 1 to receive 5 instead. Minimax does not require the opponent to run the same algorithm. It protects against the strongest reply.
+#### Example
+
+![[Pasted image 20261214170626.png]]
+To make a decision, apply minimax from the bottom up for the nodes that we have choices on (gray). Node d gives max(-1,3) = 3

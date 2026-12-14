@@ -26,6 +26,7 @@ We cannot just give overweight candidates a fitness of 0. Since many random cand
 ![[Pasted image 20261213185330.png]]
 
 B scores higher than A even though it is above capacity. The penalty only guides improvement, but isn't a hard enforcement of the limit. So, in addition to fitness, a feasibility check is required to decide whether a candidate is a valid solution.
+### Selection
 #### Roulette Wheel Selection
 ![[Pasted image 20261213185944.png|440]]
 **Roulette wheel selection** is stochastic selection method, where the probability of selecting an individual is proportional to its nonnegative selection score (fitness). Since penalties can give some candidates negative fitness, we use **shifted fitness** in this implementation to ensure all scores are nonnegative. 
@@ -36,12 +37,21 @@ Disadvantages:
 - Cannot use negative fitness values directly. Fitness values need to be normalized to probabilities, which incurs a computation overhead.
 - Scaling can alter selection pressure: subtracting the minimum, for instance, changes relative probabilities, while adding a larger positive offset makes the distribution more uniform.
 - Selection may be dominated by a few high-fitness candidates, reducing diversity early on and leading to premature convergence on suboptimal solutions.
-#### Single-Point Crossover
-After selection comes crossover, which means producing offspring candidates using the attributes of two parents. 
+#### Tournament Selection
+An alternative to roulette wheel, **tournament selection** is a selection method that randomly selects k individuals and keeps the best one among them as a parent. Larger tournaments (larger k) exert higher selection pressure that favours high scorers more strongly, at the risk of losing diversity.
 
+Unlike roulette wheel, winners are selected by relative ranking, so negative or zero fitness values pose no issues. We can also repeat tournaments to select an individual more than once. Making the tournament size equal to the population size means only the best fitness wins, which can greatly reduce variation.
+![[Pasted image 20261213200943.png]]
+### Crossover
+After selection comes crossover, which means producing offspring candidates using the attributes of two parents. **Crossover rate** determines how often crossover is applied to candidates.
+#### Single-Point Crossover
 ![[Pasted image 20261213190901.png|418]]
 ![[Pasted image 20261213191130.png|420]]
-**Single-point crossover** chooses a randomly-selected crossover point. Each parent is cut into two segments along this point. Then, swap the resulting pieces of the two parents to generate two new candidates.
+**Single-point crossover** chooses a randomly-selected crossover point. Each parent is cut into two segments along this point. Then, swap the resulting pieces of the two parents to generate two new candidates. This crossover method preserves contiguous segments, which can be useful if neighbouring genes form meaningful components.
+#### Uniform Crossover
+For the 0/1 knapsack problem, item ordering usually does not matter. **Uniform crossover** independently mixes genes. We apply a random binary mask (assign each element a 1 or 0) that determines which positions to exchange with the opposite parent. If the mask is 1, the genes are swapped. If it is 0, the child keeps its own parent's gene.
+#### Order-1 Crossover (OX1)
+In the TSP, ordinary crossover does not work, since child candidates can end up with duplicate cities. Instead, use a **circular fill order-1 crossover**. In each child, randomly select a segment from the parent to preserve. Then, fill in the rest of the posi
 #### Mutation
 ![[Pasted image 20261213191302.png|460]]
 **Mutation** randomizes the elements in each candidate based on a defined mutation rate. In this problem, each individual bit has a chance of flipping.
@@ -51,9 +61,3 @@ After selection comes crossover, which means producing offspring candidates usin
 ![[Pasted image 20261213192127.png|461]]
 #### Representations
 A candidate solution's encoding scheme (representation) affects the way the GA can work with it. For example, the knapsack problem is represented by a binary encoding, where 1 means include an item and 0 means exclude. A TSP candidate is represented by a permutation, where each element in the array corresponds to a unique city. The format enforces specific constraints. For instance, mutation in the TSP by changing one city could completely invalidate the candidate, while swapping is safe since it only changes what is already there. Therefore, choose the encoding first, then pick crossover and mutation methods that agree with it.
-#### Tournament Selection
-An alternative to roulette wheel, **tournament selection** is a selection method that randomly selects k individuals and keeps the best one among them as a parent. Larger tournaments (larger k) exert higher selection pressure that favours high scorers more strongly, at the risk of losing diversity.
-
-Unlike roulette wheel, winners are selected by relative ranking, so negative or zero fitness values pose no issues. We can also repeat tournaments to select an individual more than once. Making the tournament size equal to the population size means only the best fitness wins, which can greatly reduce variation.
-![[Pasted image 20261213200943.png]]
-#### Uniform Crossover

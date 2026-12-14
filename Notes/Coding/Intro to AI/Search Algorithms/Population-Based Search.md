@@ -8,7 +8,7 @@ A **genetic algorithm** uses a population of candidate solutions and evolves the
 A GA follows this basic loop:
 1. Initialize the population (collection of candidate solutions or states).
 2. Compute each candidates fitness (score).
-3. Select the best few candidates (elitism).
+3. Select a few high-scoring candidates.
 4. Combine parents (crossover).
 5. Make random changes (mutation).
 6. If not done, repeat from step 2.
@@ -28,4 +28,16 @@ We cannot just give overweight candidates a fitness of 0. Since many random cand
 B scores higher than A even though it is above capacity. The penalty only guides improvement, but isn't a hard enforcement of the limit. So, in addition to fitness, a feasibility check is required to decide whether a candidate is a valid solution.
 #### Roulette Wheel Selection
 ![[Pasted image 20261213185944.png|440]]
-**Roulette wheel selection** is stochastic selection method, where the probability of selecting an individual is proportional to its nonnegative selection score (fitness). Since penalties can give some candidates negative fitness, we use **shifted fitness** in this implementation.
+**Roulette wheel selection** is stochastic selection method, where the probability of selecting an individual is proportional to its nonnegative selection score (fitness). Since penalties can give some candidates negative fitness, we use **shifted fitness** in this implementation to ensure all scores are nonnegative. 
+
+We do this instead of simply choosing candidates with the highest score because we want to retain variation. High scores are favoured, but they can still be discarded. This selection method is simple to implement, and selection pressure naturally adjusts based on the fitness distribution of the population. This ensures that high-fitness individuals are still selected for, promoting the propagation of beneficial traits.
+
+Disadvantages:
+- Cannot use negative fitness values directly. Fitness values need to be normalized to probabilities, which incurs a computation overhead.
+- Scaling can alter selection pressure: subtracting the minimum, for instance, changes relative probabilities, while adding a larger positive offset makes the distribution more uniform.
+- Selection may be dominated by a few high-fitness candidates, reducing diversity early on and leading to premature convergence on suboptimal solutions.
+#### Single-Point Crossover
+After selection comes crossover, which means producing offspring candidates using the attributes of two parents. 
+
+![[Pasted image 20261213190901.png]]
+**Single-point crossover** chooses a randomly-selected crossover point. Each parent is cut into two segments along this point, and an offspring candidate combines a prefix from one parent with the suffix of the other. The other offspring receives the remaining two pieces.

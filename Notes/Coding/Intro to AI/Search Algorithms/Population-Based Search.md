@@ -22,4 +22,10 @@ Population size controls how many candidates are retained simultaneously. A larg
 #### Fitness
 Fitness is the score that tells GA how good each candidate is. Within capacity, the fitness is simply equal to the total value. What is more difficult is assigning an appropriate fitness penalty to candidates that exceed the weight limit. Generally, we want penalty to scale with the amount of excess weight. In this example, we define the fitness function as:
 $$fitness=total\ value-10\times excess\ weight$$
-We cannot just give overweight candidates a fitness of 0.
+We cannot just give overweight candidates a fitness of 0. Since many random candidates start out overweight, this could make most or all of the score 0, effectively bottlenecking the population's gene pool. Additionally, a gradual, relative penalty tells GA that being slightly over is still better than being over by a large amount. However, the fitness function alone isn't enough when returning a solution. Take the example below:
+![[Pasted image 20261213185330.png]]
+
+B scores higher than A even though it is above capacity. The penalty only guides improvement, but isn't a hard enforcement of the limit. So, in addition to fitness, a feasibility check is required to decide whether a candidate is a valid solution.
+#### Roulette Wheel Selection
+![[Pasted image 20261213185944.png|440]]
+**Roulette wheel selection** is stochastic selection method, where the probability of selecting an individual is proportional to its nonnegative selection score (fitness). Since penalties can give some candidates negative fitness, we use **shifted fitness** in this implementation.

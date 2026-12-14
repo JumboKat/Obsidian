@@ -101,6 +101,13 @@ sorting-spec: |-
   Micro and Macro Averaging
   Precision-Recall Trade-off
   ROC Curve
+  target-folder: Obsidian/Notes/Coding/Intro to AI/Search Algorithms
+  Agentic Problem-Solving
+  Search
+  Uninformed Search
+  Heuristic Search
+  Local Search
+  Population-Based Search
   
   target-folder: Obsidian/Notes/Comparch 3
   Lab

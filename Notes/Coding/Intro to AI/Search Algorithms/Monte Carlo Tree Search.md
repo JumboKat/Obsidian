@@ -46,3 +46,7 @@ C has meaning relative to the scale of value returns. A larger C gives explorati
 
 Under a fixed budget, a smaller C helps when current estimates are reliable and promising actions are easy to distinguish. A larger C can help if early returns are noisy and/or alternatives need more investigation.
 ### Tic-Tac-Toe Implementation
+The tree levels alternate between
+
+Nodes store a score relative to the perspective of a player; an X win adds +1 to all X-to-move nodes and -1 to all O-to-move nodes. Updated statistics can change in the next selection. While the total score of a node can go beyond the range of \[-1. +1], the mean W/N remains within it. The mean estimates a signed return, not a probability of winning. 0 reflects a draw or a perfect balance in wins and losses. A drawn rollout adds a visit without contributing score.
+

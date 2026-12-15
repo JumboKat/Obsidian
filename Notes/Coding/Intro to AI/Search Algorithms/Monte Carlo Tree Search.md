@@ -27,5 +27,17 @@ Starting again from the root, we are in the selection step. $S_2$ has infinite p
 ![[Pasted image 20261214190549.png]]
 Now we perform rollout, simulating until we reach a leaf node with score of 10. Backpropagation, updating $S_2$ and the root node's score and visit counts.
 
-On iteration 3, $S_1$ has a UCB1 
+On iteration 3, $S_1$ has a UCB1 value of 21.67, while $S_2$ a value of 11.67. (Visit counts are equal but, $S_1$ has a higher score.) $S_1$ is selected.
 
+![[Pasted image 20261214191019.png|370]]
+We expand on it, now adding its children since it was previously visited. With both children unvisited, selection between them is decided by a tiebreaker.
+
+![[Pasted image 20261214191117.png|397]]
+Then we perform rollout and backpropagation. The leaf node score from simulation was 0, so nothing is added to the total scores along the path. Visit counts are increased by 1.
+
+![[Pasted image 20261214191248.png|398]]
+On iteration 4, $S_2$ has a higher UCB1 value and is selected. It gets expanded, and with both children of equal value, the left is selected. Rollout reaches a leaf node of value 14. Backpropagation adds this to the totals of all nodes along the path.
+
+We have now explored many possible routes to choose a move now. The final-action rule dictates that we choose the most-visited node. In the even of a tie (such as here), we select based on the greater mean, which means choosing $a_2$.
+
+Choosing a path for the next simulation and choosing an action to play are different decisions. Simulation uses an exploration bonus, while choosing an action uses accumulated search evidence.

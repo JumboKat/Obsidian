@@ -41,3 +41,7 @@ On iteration 4, $S_2$ has a higher UCB1 value and is selected. It gets expanded,
 We have now explored many possible routes to choose a move now. The final-action rule dictates that we choose the most-visited node. In the even of a tie (such as here), we select based on the greater mean, which means choosing $a_2$.
 
 Choosing a path for the next simulation and choosing an action to play are different decisions. Simulation uses an exploration bonus, while choosing an action uses accumulated search evidence.
+### Choosing C
+C has meaning relative to the scale of value returns. A larger C gives exploration bonus more influence, while a smaller C shifts the weight toward current mean returns.
+
+Under a fixed budget, a smaller C helps when current estimates are reliable and promising actions are easy to distinguish. A larger C can help if early returns are noisy and/or alternatives need more investigation.

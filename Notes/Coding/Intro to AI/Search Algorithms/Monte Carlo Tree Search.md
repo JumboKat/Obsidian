@@ -58,6 +58,15 @@ Neither is automatically better.
 #### Simulation Count
 MCTS generally performs better the more simulations are performed, achieving a higher proportion of draws (the best outcome against a perfect opponent).
 
-![[Pasted image 20261214203656.png]]These heat maps on a board for the first move by X show how confidence in a decision grows with simulation count. Bright yellow is the most visited, while dark purple means relatively few.
+![[Pasted image 20261214203656.png]]These heat maps on a board for the first move by X show how confidence in a decision grows with simulation count. Bright yellow is the most visited, while dark purple means relatively few. Brightness does not reflect probability of winning; merely relative visit rate.
+
+Increasing the simulation count improves reliability of decisions against a random opponent. With X as the random:
+![[Pasted image 20261214204839.png|469]]
+![[Pasted image 20261214204846.png|469]]
+
+With O as the random:
+![[Pasted image 20261214204919.png|437]]
+![[Pasted image 20261214204933.png|440]]
+MCTS wins almost every game going first with a search budget of 100 simulations.
 #### Minimax Values
-Every first move h
+Every first move has a minimax value of 0 for X under optimal play. This means no opening move can force a win against a perfect opponent, and that X can guarantee a draw on any of the nine openings. 

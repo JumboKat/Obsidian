@@ -45,3 +45,4 @@ Choosing a path for the next simulation and choosing an action to play are diffe
 C has meaning relative to the scale of value returns. A larger C gives exploration bonus more influence, while a smaller C shifts the weight toward current mean returns.
 
 Under a fixed budget, a smaller C helps when current estimates are reliable and promising actions are easy to distinguish. A larger C can help if early returns are noisy and/or alternatives need more investigation.
+### Tic-Tac-Toe Implementation

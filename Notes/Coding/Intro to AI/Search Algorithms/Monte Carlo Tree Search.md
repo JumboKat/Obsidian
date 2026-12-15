@@ -16,4 +16,16 @@ The average score is how well the move has done so far. It is multiplied by an e
 A **heuristic** supplies an estimate; a **policy** dictates a choice of action. [[Heuristic Search#A* Search||A*]] combines path cost with an estimated remaining cost; MCTS combines estimated returns from simulations with an exploration bonus. Similar to [[Local Search#Simulated Annealing||Simulated Annealing]] and [[Population-Based Search#Genetic Algorithms (GA)||Genetic Algorithms]], MCTS balances exploration and exploitation. The mean return favours actions that currently look promising, while the exploration bonus promotes less-sampled alternatives.
 ### Walkthrough
 ![[Pasted image 20261214185747.png]]
-We start out at root node $S_0$. Since this is the beginning and neither child path has been explored yet, a tie breaker is needed to decide. This example goes with $S_1$.
+We start out at root node $S_0$. Since this is the beginning and neither child path has been explored yet, a tie breaker is needed to decide. This example goes with $S_1$. The first time we reach a node, we sample it (test it) before expanding (adding children to the tree). A node only earns its children when the search comes back to it, which avoids storing lots of positions below moves you may never look at again.
+
+![[Pasted image 20261214190437.png]]
+This is the **rollout** step; we simulate randomly selecting actions from the selected node until a leaf node is reached (or a depth limit is reached). Then, we backpropagate, setting the selected node's score and visit count based on the simulated score (which was 20). This is the end of iteration 1.
+
+![[Pasted image 20261214190603.png]]
+Starting again from the root, we are in the selection step. $S_2$ has infinite priority since it is still unvisited. Then we expand, but we sample the leaf before adding its children.
+
+![[Pasted image 20261214190549.png]]
+Now we perform rollout, simulating until we reach a leaf node with score of 10. Backpropagation, updating $S_2$ and the root node's score and visit counts.
+
+On iteration 3, $S_1$ has a UCB1 
+

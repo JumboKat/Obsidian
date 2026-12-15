@@ -68,5 +68,28 @@ With O as the random:
 ![[Pasted image 20261214204919.png|437]]
 ![[Pasted image 20261214204933.png|440]]
 MCTS wins almost every game going first with a search budget of 100 simulations.
+
 #### Minimax Values
 Every first move has a minimax value of 0 for X under optimal play. This means no opening move can force a win against a perfect opponent, and that X can guarantee a draw on any of the nine openings. 
+
+Against minimax, a higher search budget allows MCTS to achieve a draw more often, though still loses many:
+![[Pasted image 20261214205111.png|478]]
+![[Pasted image 20261214205124.png|477]]
+
+![[Pasted image 20261214205138.png|473]]
+![[Pasted image 20261214205149.png|471]]
+
+A moderate simulation budget produces near-minimax-level outcomes:
+
+![[Pasted image 20261214205314.png|491]]
+
+Increasing simulations to 500 allows MCTS to match minimax.
+#### Retaining State
+Retaining search statistics lets a player reuse earlier computations instead of starting fresh after every move. An MCTS that retains memory is a **learner**. Reuse compensates for a smaller budget, and MCTS benefits even more from an increased budget:
+
+![[Pasted image 20261214205608.png|486]]
+![[Pasted image 20261214205713.png|487]]
+#### Policy Network
+A policy network gives MCTS a better idea of which moves to explore first. Given a board position, it outputs the selection probability of each legal move.
+#### Value Network
+A value network avoids long random rollouts by giving an estimate of how good a position is. Given a board position, it outputs a single number estimating X's exp

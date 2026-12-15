@@ -46,7 +46,18 @@ C has meaning relative to the scale of value returns. A larger C gives explorati
 
 Under a fixed budget, a smaller C helps when current estimates are reliable and promising actions are easy to distinguish. A larger C can help if early returns are noisy and/or alternatives need more investigation.
 ### Tic-Tac-Toe Implementation
-The tree levels alternate between
+The tree levels alternate between player's turns. Nodes store a score relative to the perspective of a player; an X win adds +1 to all X-to-move nodes and -1 to all O-to-move nodes. Updated statistics can change in the next selection. While the total score of a node can go beyond the range of \[-1. +1], the mean W/N remains within it. The mean estimates a signed return, not a probability of winning. 0 reflects a draw or a perfect balance in wins and losses. A drawn rollout adds a visit without contributing score.
+#### Selecting C
+C = $10^{-9}$
+![[Pasted image 20261214203203.png]]
+A smaller C makes MCTS focus on moves that already look good; the tree is more compact as individual paths are explored more deeply.
 
-Nodes store a score relative to the perspective of a player; an X win adds +1 to all X-to-move nodes and -1 to all O-to-move nodes. Updated statistics can change in the next selection. While the total score of a node can go beyond the range of \[-1. +1], the mean W/N remains within it. The mean estimates a signed return, not a probability of winning. 0 reflects a draw or a perfect balance in wins and losses. A drawn rollout adds a visit without contributing score.
+A larger C promotes exploration and spreads visits more evenly, creating a wider, shallower tree. See C = 500:![[Pasted image 20261214203341.png]]
 
+Neither is automatically better.
+#### Simulation Count
+MCTS generally performs better the more simulations are performed, achieving a higher proportion of draws (the best outcome against a perfect opponent).
+
+![[Pasted image 20261214203656.png]]These heat maps on a board for the first move by X show how confidence in a decision grows with simulation count. Bright yellow is the most visited, while dark purple means relatively few.
+#### Minimax Values
+Every first move h

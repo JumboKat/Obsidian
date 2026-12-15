@@ -92,4 +92,6 @@ Retaining search statistics lets a player reuse earlier computations instead of 
 #### Policy Network
 A policy network gives MCTS a better idea of which moves to explore first. Given a board position, it outputs the selection probability of each legal move.
 #### Value Network
-A value network avoids long random rollouts by giving an estimate of how good a position is. Given a board position, it outputs a single number estimating X's exp
+A value network avoids long random rollouts by giving an estimate of how good a position is. Given a board position, it outputs a single number estimating X's expected return. The number is close to +1 if X is likely to win, close to -1 if O is likely to win, and close to 0 if a draw is expected.
+
+On a leaf node, instead of a rollout, we simply call the value network on the board and return its output.

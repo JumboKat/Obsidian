@@ -1,0 +1,1 @@
+A program can continue to run after an [[Exceptions||exception]] is handled. Automatic objects that were constructed within the block the exception occurred are deleted by a destructor, dynamically-allocated objects are not automatically deleted in the same way. 

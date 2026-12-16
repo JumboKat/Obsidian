@@ -18,4 +18,22 @@ A resource is anything acquired that must later be released in memory. This incl
 - Opening a communication session with a remote user.
 The RAII approach makes use of a specially-designed class to acquire a resource, and defining its destructor to delete the object and release its resource(s). Then, making a local instance of this variable within a try block means that when an exception occurs, the destructor is automatically called to delete the object and its resources. 
 #### Smart Pointer
-The standard C++ library provides another tool called **smart pointers** via the `auto_ptr` [[Class Templates||class template]] that implements RAII. An `auto_ptr<T>` object is given the address of a `T`-type object
+The standard C++ library provides another tool called **smart pointers** via the `auto_ptr` [[Class Templates||class template]] that implements RAII. An `auto_ptr<T>` object is given the address of a `T`-type object. The smart pointer is an automatic object, and when it goes out of scope, its destructor also deletes the object it points to. 
+```cpp
+double* add;
+
+auto_ptr<double> apd1(add); //auto_ptr on the double pointed by add
+auto_ptr<double> apd2(new double); //on a dynamically-allocated double
+```
+
+The unique problem that must be addressed is that an object must only have one smart pointer associated with it at a time. Two smart pointers owning the same object would lead to a double delete. Thus, the class guarantees only one owner at a time by having a copy or assignment move object ownership:
+```cpp
+auto_ptr<double> a(new double(3.5));
+auto_ptr<double> b = a; //b now owns the double, a is null
+```
+
+We can also create an uninitialized smart pointer:
+```cpp
+auto_ptr<double> apd;
+```
+Though this holds nothing and can only be given a value when assigned to another `auto_ptr` object that *does* hold something, whic

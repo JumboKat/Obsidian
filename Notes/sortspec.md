@@ -75,7 +75,6 @@ sorting-spec: |-
   Assignment Operator (=)
   [ ] Operator
   Functors (The () Operator)
-  
   target-folder: Obsidian/Notes/Coding/C++/Inheritance
   Simple Inheritance
   Redefining Members
@@ -85,7 +84,17 @@ sorting-spec: |-
   Conversion of Base and Derived Types
   Limitations on Inheritance
   Multiple Inheritance
-
+  target-folder: Obsidian/Notes/Coding/C++/Polymorphism
+  Abstract Classes
+  Virtual Functions
+  Dynamic Cast
+  target-folder: Obsidian/Notes/Coding/C++/Templates
+  Class Templates
+  Function Templates
+  Member Function Templates
+  target-folder: Obsidian/Notes/Coding/C++/Templates
+  Exceptions
+  
   target-folder: Obsidian/Notes/Coding/Intro to AI
   Defining AI
   Machine Learning

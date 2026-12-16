@@ -191,3 +191,14 @@ Here, the exception handler defined in f runs first, then uses `throw` to pass t
 Exception int in f
 Exception int in main
 ```
+
+A raw `throw` is only valid *inside* a handler, rethrowing the original expression. `throw n` would instead throw a new copy. The re-thrown exception is not caught by other handlers in the same try statement. It goes outward to the enclosing level only. This property is especially useful if a handler deals with a whole family of exception types, since a bare throw preserves the exact type. Take the following example:
+```cpp
+catch (A a) {...}
+throw a; 
+throw; 
+```
+`throw a` throws only a type A exception. Even if the exception was really a type B, the B parts are deleted, and only the A part is thrown. With `throw`, the original exception is re-thrown, so a B is still seen as a B by the outer handler.
+
+Handlers inside constructors/destructors auto re-throw. Normally, once a handler finishes, execution continues after the try statement. In a constructor/destructor, the handler instead re-throws at the end automatically. This is because code cannot be safely resumed in the event of an exception, especially in a constructor. The caller needs to know the object wasn't built,
+### Exception Specifications

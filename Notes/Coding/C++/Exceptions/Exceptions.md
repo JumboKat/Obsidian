@@ -163,3 +163,31 @@ void f1(){
 If no handler is found after an exhaustive search, the `terminate` function is called, which calls the `abort` function by default. Any exceptions not detected crash the program.
 
 This rule applies in general to nested `try` blocks. Once a suitable handler is found, the search stops, even if there is a handler with a better type match.
+#### Retriggering an Exception
+As a rule, `throw` throws an exception at the enclosing level. An exception can use a bare `throw` to pass the same exception to the next level handler. This allows a general handler to be defined, with specific additional handling defined at the closer level:
+```cpp
+int main(){
+	try{
+		void f();
+		f();
+	}
+	catch(int){cout << "Exception int in main\n";
+		exit(-1);
+	}
+}
+void f(){
+	try{
+		int n = 2;
+		throw n;
+	}
+	catch(int){cout << "Exception int in f\n";
+		throw;
+	}
+}
+
+```
+Here, the exception handler defined in f runs first, then uses `throw` to pass the same exception to the handler in main. The output here is:
+```cpp
+Exception int in f
+Exception int in main
+```

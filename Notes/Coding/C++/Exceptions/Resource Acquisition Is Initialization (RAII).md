@@ -18,4 +18,4 @@ A resource is anything acquired that must later be released in memory. This incl
 - Opening a communication session with a remote user.
 The RAII approach makes use of a specially-designed class to acquire a resource, and defining its destructor to delete the object and release its resource(s). Then, making a local instance of this variable within a try block means that when an exception occurs, the destructor is automatically called to delete the object and its resources. 
 #### Smart Pointer
-The standard C++ library provides another tool called **smart pointers** via the `auto_ptr` class pattern. 
+The standard C++ library provides another tool called **smart pointers** via the `auto_ptr` [[Class Templates||class template]] that implements RAII. An `auto_ptr<T>` object is given the address of a `T`-type object

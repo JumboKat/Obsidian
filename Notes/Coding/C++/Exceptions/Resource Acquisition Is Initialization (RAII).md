@@ -8,3 +8,14 @@ void f(int) {
 }
 ```
 In this example if an exception is raised, the line that deletes v1 will not be executed, and so v1 is not destroyed and is left hanging in memory. It is possible to handle its deletion in the immediate handler, or to another exception handler via a re-throw, but it is difficult in practice to know which items to destroy.
+### Resource Acquisition Is Initialization 
+A resource is anything acquired that must later be released in memory. This includes the following:
+- Dynamic object creation.
+- Dynamic allocation of a memory location.
+- Opening a file.
+- Locking a file for writing.
+- Establishing a connection, e.g. with a website.
+- Opening a communication session with a remote user.
+The RAII approach makes use of a specially-designed class to acquire a resource, and defining its destructor to delete the object and release its resource(s). Then, making a local instance of this variable within a try block means that when an exception occurs, the destructor is automatically called to delete the object and its resources. 
+#### Smart Pointer
+The standard C++ library provides another tool called **smart pointers** via the `auto_ptr` class pattern. 

@@ -1,4 +1,4 @@
-We can declare which function types a function is allowed to throw:
+We can declare which [[exceptions||exception]] types a function is allowed to throw:
 ```cpp
 void f() throw(A, B) {...}
 ```

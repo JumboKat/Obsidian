@@ -36,6 +36,8 @@ sorting-spec: |-
   Type Conversions
   Inheritance
   Polymorphism
+  Templates
+  Exceptions
   target-folder: Obsidian/Notes/Coding/C++/Pointers
   Pointers
   Arrays and Pointers
@@ -92,8 +94,10 @@ sorting-spec: |-
   Class Templates
   Function Templates
   Member Function Templates
-  target-folder: Obsidian/Notes/Coding/C++/Templates
+  target-folder: Obsidian/Notes/Coding/C++/Exceptions
   Exceptions
+  Exception Specifications
+  Standard Exceptions
   
   target-folder: Obsidian/Notes/Coding/Intro to AI
   Defining AI

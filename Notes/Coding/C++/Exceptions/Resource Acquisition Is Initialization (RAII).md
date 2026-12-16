@@ -36,4 +36,25 @@ We can also create an uninitialized smart pointer:
 ```cpp
 auto_ptr<double> apd;
 ```
-Though this holds nothing and can only be given a value when assigned to another `auto_ptr` object that *does* hold something, whic
+Though this holds nothing and can only be given a value when assigned to another `auto_ptr<double>` object that *does* hold something, in which case the ownership will be transferred.
+
+To use the `auto_ptr` class, we must include the line `#include <memory>` in the header of the file.
+##### Example 1
+```cpp
+#include <iostream>
+#include <memory>
+#include <vector>
+using namespace st;
+
+int main(){
+	auto_ptr<vector<int>> apvi2; //uninitialized
+	{
+		int v[] = {1, 2, 3, 4, 5};
+		auto_ptr<vector<int>> apvi1(new vector<int>(v, v + 5));
+		(*apvi1)[2] = 12;
+		cout << (*apvi1)[1] << " " << (*apvi1)[2] << "\n"; // prints 2 12
+		apvi2 = apvi1; //apvi2 is now the owner of the vector
+	}
+
+}
+```

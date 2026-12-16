@@ -54,7 +54,10 @@ int main(){
 		(*apvi1)[2] = 12;
 		cout << (*apvi1)[1] << " " << (*apvi1)[2] << "\n"; // prints 2 12
 		apvi2 = apvi1; //apvi2 is now the owner of the vector
+		(*apvi2)[2] = 20;
+		cout << (*apvi2)[1] << " " << (*apvi2)[2] << "\n"; // prints 2 20
 	}
-
-}
+	// apvi1 is now destroyed, calling it now would be a compile error
+	cout << (*apvi2)[1] << " " << (*apvi2)[2] << "\n"; // prints 2 20
+} // apvi2 is destroyed here, along with the vector it points to.
 ```

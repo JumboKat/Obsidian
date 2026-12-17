@@ -50,7 +50,6 @@ heart_pipeline = Pipeline([
 heart_pipeline.fit(X_train, y_train)
 ```
 A `Pipeline` is an engineering pattern that surrounds the column transformer. calling `fit` learns both the preprocessing parameters and the classifier from the training data. Calling `predict` applies the already-fitted transformations before classifications. during CV, each fold learns its own peprocessing parameters from that fold's training partition.
-
 #### Ordinal Encoding
 **Ordinal encoding** assigns numerical values to categorical attributes based on their inherent order or rank. It preserves ordinal relationships among categories. It is also more compact than one hot encoding. However, if there is uncertainty about the ordinal nature of the data, `OneHotEncoder` is the safer option.
 ```python

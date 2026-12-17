@@ -29,7 +29,7 @@ Given an example whose true label is 1, both predictions above are correct, but 
 
 We can improve loss while not changing accuracy. Increasing probability lowers BCE even though the prediction does not change. Conversely, a confidently incorrect prediction (high probability but wrong prediction) receives a larger loss. This is the same BCE used for [[Logistic Regression|logistic regression]].
 ### The Naïve Training Algorithm
-The algorithm without backpropagation tries isolated parameter changes one at time, then updates it using the best change. Once all parameters have been examined, we apply the new changes together. Each of these parameter sweep is an **epoch**, with each sweep evaluating the training set multiple times.
+The algorithm without backpropagation tries isolated parameter changes one at time, then updates it using the best change. Once all parameters have been examined, we apply the new changes together. Each of these parameter sweeps is an **epoch**, with each sweep evaluating the training set multiple times.
 
 A change that lowers its own loss may interact badly with changes to other parameters. Thus it is possible to increase overall loss when applying all changes at once. Neither decreasing loss nor increasing accuracy is guaranteed at every iteration.
 #### Why a Faster Method is Needed

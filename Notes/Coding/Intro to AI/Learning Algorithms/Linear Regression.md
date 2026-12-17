@@ -1,4 +1,4 @@
-![[Pasted image 20260927230533.png]]**Linear regression** is a supervised learning model that makes use of **gradient descent**  as its training algorithm. This method of learning is used by almost everything in modern ML, including deep neural networks.
+![[Pasted image 20260927230533.png]]**Linear regression** is a supervised learning model that makes use of **gradient descent** as its training algorithm. This method of learning is used by almost everything in modern ML, including deep neural networks.
 ### History
 In 1886, Sir Francis Galton introduced the idea of "regression," which focused on the relationship between the heights of children and their parents, observing that children's heights tended to regress towards the average. Important ideas in correlation and regression were later formalized by Karl Pearson.
 

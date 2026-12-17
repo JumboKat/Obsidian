@@ -52,7 +52,8 @@ C = $10^{-9}$
 ![[Pasted image 20261214203203.png]]
 A smaller C makes MCTS focus on moves that already look good; the tree is more compact as individual paths are explored more deeply.
 
-A larger C promotes exploration and spreads visits more evenly, creating a wider, shallower tree. See C = 500:![[Pasted image 20261214203341.png]]
+A larger C promotes exploration and spreads visits more evenly, creating a wider, shallower tree. See C = 500:
+![[Pasted image 20261214203341.png]]
 
 Neither is automatically better.
 #### Simulation Count

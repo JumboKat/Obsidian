@@ -19,7 +19,6 @@ A heuristic is **admissible** if $h$ never overestimates the true remaining cost
 
 At every goal, admissibility gives $h(G)=0$. If no solution exists, then the true remaining cost is infinite. 
 #### Consistency
-
 Let $n'$ be a child of $n$, reached by an action of cost $c$. A **consistent** heuristic satisfies the **triangle inequality** for every such step:$$h(n)\leq c+h(n')$$
 This also implies admissibility, since $h=0$ at every goal. $f$ never decreases along a path, since every action adds $c$ to $g$ and $h$ can drop by at most $c$. 
 

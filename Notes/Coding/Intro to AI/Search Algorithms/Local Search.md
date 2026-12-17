@@ -13,7 +13,7 @@ Pick a random neighbour. Take $\Delta E=$ new cost - current cost.
 - Otherwise, accept it with probability $e^{\frac{-\Delta E}{T}}$
 A high temperature T allows for exploration by accepting many bad moves. **Exploration** means trying alternatives that may lead to different regions of the search space.
 
-Allow T is greedy, mostly only accepting better moves (exploitation). **Exploitation** means using the the available objective values to favour improvements (use what we know works). We keep the best solution, since there is a possibility of a higher cost after accepting a move. 
+A low T is greedy, mostly only accepting better moves (exploitation). **Exploitation** means using the the available objective values to favour improvements (use what we know works). We keep the best solution, since there is a possibility of a higher cost after accepting a move. 
 
 On an infinite search, the probability of finding the global optimum approaches 1. On a finite budget, optimality is never guaranteed.
 ### Traveling Salesman Problem (TSP)

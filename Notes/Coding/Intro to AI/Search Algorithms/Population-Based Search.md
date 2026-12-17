@@ -54,10 +54,10 @@ After selection comes crossover, which means producing offspring candidates usin
 For the 0/1 knapsack problem, item ordering usually does not matter. **Uniform crossover** independently mixes genes. We apply a random binary mask (assign each element a 1 or 0) that determines which positions to exchange with the opposite parent. If the mask is 1, the genes are swapped. If it is 0, the child keeps its own parent's gene.
 #### Order-1 Crossover (OX1)
 In the TSP, ordinary crossover does not work, since child candidates can end up with duplicate cities. Instead, use a **circular fill order-1 crossover**. In each child, randomly select a segment from the parent to copy. Then, fill in the rest of the positions in circular order from the other parent starting from the end of the segment and wrapping around to the beginning. Skip the cities that are already in the copy.
-#### Mutation
+### Mutation
 ![[Pasted image 20261213191302.png|460]]
 **Mutation** randomizes the elements in each candidate based on a defined mutation rate. In the 0/1 knapsack problem, each individual bit has a chance of flipping. 
-#### Elitism
+### Elitism
 **Elitism** is a GA strategy that allows a few of the fittest individuals of the current generation to survive into the next generation. Roulette selection doesn't guarantee that the best candidates are chosen, so elitism helps to preserve high fitness in the population. Feasibility is also not guaranteed, so GA also keeps a separate memory of the best valid solution found so far.
 #### One Seeded Run
 ![[Pasted image 20261213192127.png|461]]

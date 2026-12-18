@@ -110,6 +110,6 @@ A distinction *can* be made when passing parameters by reference:
 void test(int &);
 void test(const int &);
 ```
-These two functions are distinct; the first accepts a reference to a variable as a parameter, and any change that occurs within the function will affect the original variable. The second strictly specifies a constant int, meaning that a *copy* of the variable value is made, and this copy is treated as a constant int.
+These two functions are distinct; the first accepts a reference to a variable as a parameter, and any change that occurs within the function will affect the original variable. The second strictly specifies a constant int, meaning that the reference variable *cannot* be modified by the function.
 
 Passing by reference does not allow implicit conversion, but passing a constant reference does (we simply convert the constant copy of the value).

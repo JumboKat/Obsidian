@@ -27,7 +27,7 @@ new type[n]; //where n is non-negative. Allocates space for n items of specified
 new type* [n]; //creates space for an array of n pointers (or a multi-dimensional array)
 ```
 
-In the case a new statement fails, a type exception **bad_alloc** occurs.
+In the case a new statement fails, a type [[Standard Exceptions||exception]] **bad_alloc** occurs.
 ### delete Operator
 The only way to free up space allocated by new is using the **delete** operator. To use delete, we call:
 ```cpp

@@ -20,4 +20,3 @@ std::cin >> var1 >> ... varn;
 - **cin** represents input characters typed from the keyboard, which are stored in a buffer
 - **>>** directs input from the buffer to a variable
 - Spaces, tabs, and line ends (i.e. enter key) are separators and mark the end of one input for one variable; the cin buffer will then be assigned to the next variable in sequence.
-- 

@@ -2,7 +2,7 @@ A function is defined using the following syntax: type name(list of parameters) 
 - type is the type of the data returned (use **void** if the function returns nothing).
 - The body is the list of instructions to be carried out. It uses its own local variables, global variables, and formal parameters.
 - If the function returns a result, there must be a **return expr** statement.
-- If nothing is returned, we can still use **return;**
+- If nothing is returned, we can still use `return`;
 ### Function Calls
 To call a function, we use the form: name (list of arguments)
 - Each formal argument isa an expr that must be compatible with the type of the respective formal parameter.

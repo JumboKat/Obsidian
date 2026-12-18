@@ -3,7 +3,7 @@ Typedef is used to create an alias for a type:
 typedef int Counter;
 Counter i, j;
 
-typedef int list[];
+typedef int Dict[];
 Dict d = {1, 2, 3, 4};
 ```
 

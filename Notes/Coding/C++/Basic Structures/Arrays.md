@@ -1,4 +1,4 @@
-An array is a set of items of the same type designated by a single identifier; each is identified by an index specifying its position in the set. Arrays are of fixed size that must be constant at compile-time. They occupy a contiguous block in memory. The array decays to a pointer to its first element in most expressions (e.g. passing it to a function).
+An array is a set of items of the same type designated by a single identifier; each is identified by an index specifying its position in the set. Arrays are of fixed size that must be constant at compile-time. They occupy a contiguous block in memory. The array decays to a [[Arrays and Pointers||pointer]] to its first element in most expressions (e.g. passing it to a function).
 ### Defining 1-Dimensional Arrays
 To declare an array, the following syntax is used: type name\[size]. The following are all valid declarations:
 ```cpp
@@ -27,7 +27,7 @@ int tab[3][4] = { 1,2,3,4,5,6,7,8,9,10,11,12 };
 int tab[3][4] = {{1,2}, {3,4,5}}; // = {{1,2,0},{3,4,5},{0,0,0}}
 
 //When nested braces are omitted, elements are grouped to fill left-most arrays first, so the following is valid but not equivalent:
-int tab[3][4] = { 1, 2, 3, 4, 5 };//={{1,2,3},{4,5,6},{0,0,0}}
+int tab[3][4] = { 1, 2, 3, 4, 5 };//={{1,2,3,4},{5,0,0,0},{0,0,0,0}}
 ```
 ### Static vs Automatic Arrays
 When initializing static arrays, initial values must be constant expressions (evaluated at compile time), which includes constant literals and variables, as well as other static variables:

@@ -1,14 +1,13 @@
 Expressions are statements that manipulate data. In C++, any assignment is an expression and is of the form v = expr, where the value of expr is assigned to v and returns the value that was assigned to v. 
 
-For example, i = (j = 0) assigns 0 to j, then assigns 0 to i, then returns i (which is 0).
+For example, `i = (j = 0)` assigns 0 to j, then assigns 0 to i, then returns i (which is 0).
 ### Operators
 - Arithmetic operators: \*, +, -, / (integer and real division), % (modulo)
 - Comparison operators: <, <=, >, >=, \==, !=.
 - Boolean operators: && = AND, || = OR, ! = NOT
 #### Pre and Post Increment and Decrement
-A pre-increment/decrement (++var/--var) updates the variable first, then returns its new value in the same instruction.
-
-A post-increment/decrement (var++/var--) returns its current value, then updates the variable to its new value in the *next* instruction.
+- A pre-increment/decrement (++var/--var) updates the variable first, then returns its new value in the same instruction.
+- A post-increment/decrement (var++/var--) returns its current value, then updates the variable to its new value in the *next* instruction.
 Example:
 ```cpp
 n = i++ - 5 //i becomes 6, but n becomes 0

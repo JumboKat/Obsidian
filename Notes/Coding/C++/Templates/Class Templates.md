@@ -140,7 +140,7 @@ Table<int> t(4);
 - Type identity: with A, `Table<int, 4>` and `Table<int, 5>` are different classes; we cannot assign one to another or pass one to a function that expects another. With B, all objects belong to the same class, regardless of size.
 - Cost: A has no heap allocation and does not require defining a destructor; B requires a destructor, copy constructor, and `operator=` to handle its dynamic parts.
 ### Specialization
-Specialization works slightly differently for class templates compared to function templates.
+Specialization works slightly differently for class templates compared to [[Function Templates#Specialization of Function Templates||function templates]].
 #### Specializing a Member Function
 We can specialize a specific member function rather than the entire class:
 ```cpp

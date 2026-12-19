@@ -30,7 +30,7 @@ We can use virtual functions to reduce redundant function definitions in derived
 class Point {
 	int x, y;
 	public:
-		Poin(int abs=0, int ord=0) {x=abs; y=ord;}
+		Point(int abs=0, int ord=0) {x=abs; y=ord;}
 		virtual void identify(){cout << "I am in Point\n";}
 		void display(){
 			identify();

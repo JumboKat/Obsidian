@@ -1,6 +1,6 @@
 A **dynamic cast** is a cast from a base pointer to a derived pointer that is only verified at runtime instead of than compile time. 
 
-While virtual functions let you act on an object according to its real type, the pointer's own type is itself normally fixed at compile time.
+While [[Virtual Functions||virtual functions]] let you act on an object according to its real type, the pointer's own type is itself normally fixed at compile time.
 
 With a C-style cast (e.g. `(Pointcol*) adp`, the compiler trusts that `adp` points to a valid object type (e.g. a descendent class). However, if `adp` points to a `Point`, you get undefined behaviour. A `dynamic_cast` checks the object's real type at the time of execution. 
 

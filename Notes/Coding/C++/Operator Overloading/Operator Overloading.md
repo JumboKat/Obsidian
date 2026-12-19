@@ -1,8 +1,8 @@
 C++ allows overloading of operators with respect to an object. For example, if a and b belong to a class, we can overload the following operators:
-- a + b
-- a - b
-- a * b
-- a/b
+- `a + b`
+- `a - b`
+- `a * b`
+- `a/b`
 
 An operator can only be over-defined if if there is at least one class-type argument. It is impossible to over-define an operator on basic types, with the exception of the `new` and `delete` operators which can be changed globally (for all objects and basic types).
 

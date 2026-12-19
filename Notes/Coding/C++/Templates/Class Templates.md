@@ -62,7 +62,7 @@ We can even use a template class as an effective parameter:
 Test <Point<int>, Point<float>, char*> ce3;
 ```
 #### Type Matching
-Class templates do not run into the problem of type matching that template functions do. With a function template, the compiler has to deduce `T` from the types of the arguments passed to it. With a class template, type parameters are stated explicitly, so there is nothing to be deduced.
+Class templates do not run into the problem of type matching that [[Function Templates||template functions]] do. With a function template, the compiler has to deduce `T` from the types of the arguments passed to it. With a class template, type parameters are stated explicitly, so there is nothing to be deduced.
 
 An exception to this is when a template function takes a template class as a parameter:
 ```cpp

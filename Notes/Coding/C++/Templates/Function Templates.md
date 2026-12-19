@@ -155,8 +155,8 @@ This now introduces ambiguity, since the call `min(&n, &p)` matches both pattern
 
 Since the mode of transmission has no effect on the chosen type parameters, it also has no role in resolving multiple matching templates:
 ```cpp
-template <class T> f(T a) {...}
-template <class T> f(T& a) {...}
+template <class T> void f(T a) {...}
+template <class T> void f(T& a) {...}
 int main(){
 	int n;
 	f(n); //ambiguity

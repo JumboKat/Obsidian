@@ -2,7 +2,7 @@ Normally, a member function of one class cannot access the private members of an
 
 There are several situations for friend functions:
 - Independent function, friend to a class.
-- A member of one class, friend to another class.
+- A [[Member Functions||member]] of one class, friend to another class.
 - A friend of several classes
 - All member functions of one class, friends to another class.
 ### Independent Function

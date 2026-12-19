@@ -16,7 +16,7 @@ This can be done for both private and public static members. Unlike ordinary var
 Static constant members can be in initialized at the time of declaration, but they still must be declared outside the class (with no value) for the reservation of memory.
 ```cpp
 class Exple1 {
-	static constant int n = 5;
+	static const int n = 5;
 }
 const int Exple1::n; //declaration with no value
 ```

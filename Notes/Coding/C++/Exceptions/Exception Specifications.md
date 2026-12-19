@@ -13,7 +13,6 @@ void f(){
 ```
 
 The default behavior of `unexpected()` isn't fully defined by the standard. It can either call the `terminate()` function, which by default calls `abort()`, or throw an exception that is specified in the function's header. Mainly though, it is used for throwing `std::bad_exception`. We can manually define it using `set_unexpected(MyFunc)`. It still can't return, but it can throw an exception instead of terminating.
-
 - `unexpected()` can never be called explicitly. 
 - An empty specification (e.g. `void f() throw()`) allows no exceptions. All exceptions call unexpected.
 - If a member function is redefined in a derived class, its specification cannot name any new exception types; only all, some, or none.

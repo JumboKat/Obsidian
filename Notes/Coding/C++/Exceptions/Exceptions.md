@@ -2,7 +2,7 @@ An **exception** is a unexpected condition that can occur during runtime that ca
 
 When an exception occurs, a `throw` statement triggers a sequence break, branching to an exception handler and passes it the type of exception. Every exception has a type, and the choice of handler depends on the type provided by `throw`.
 ### The *throw* Instruction
-To throw an exception, we must use an exception type (class or not). It is best use a class type, defined specifically to represent an exception. In this example, we define the class `Vect_limit` for this purpose, used to throw an exception in case of an index overflow:
+To throw an exception, we must use an exception type (class or not). It is best to use a class type, defined specifically to represent an exception. In this example, we define the class `Vect_limit` for this purpose, used to throw an exception in case of an index overflow:
 ```cpp
 class Vect{
 	int nelem;
@@ -31,7 +31,6 @@ int main(){
 	try{
 		Vect v(10);
 		v[11] = 5; //index too large
-	}
 	}
 	catch (Vect_limit l){//argument name here
 		cout << "Exception limit \n";
@@ -200,5 +199,4 @@ throw;
 ```
 `throw a` throws only a type A exception. Even if the exception was really a type B, the B parts are deleted, and only the A part is thrown. With `throw`, the original exception is re-thrown, so a B is still seen as a B by the outer handler.
 
-Handlers inside constructors/destructors auto re-throw. Normally, once a handler finishes, execution continues after the try statement. In a constructor/destructor, the handler instead re-throws at the end automatically. This is because code cannot be safely resumed in the event of an exception, especially in a constructor. The caller needs to know the object wasn't built,
-### Exception Specifications
+Handlers inside constructors/destructors auto re-throw. Normally, once a handler finishes, execution continues after the try statement. In a constructor/destructor, the handler instead re-throws at the end automatically. This is because code cannot be safely resumed in the event of an exception, especially in a constructor. The caller needs to know the object wasn't built.

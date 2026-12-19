@@ -1,4 +1,4 @@
-There are three privacy derivations with respect to inheritance: **public**, **private**, and **protected**. With public, the derived class B has access to all public members of the base class A, as well as anyone using a B-type object, with private members of A remaining inaccessible.
+There are three privacy derivations with respect to inheritance: **public**, **private**, and **protected**. With public, the derived class B has access to all public members of the base class A, as well as anyone using a B-type object, with private, members of A remaining inaccessible.
 
 The **protected** status serves as a middle ground between public and private. Protected members in the base class are public to all derived classes but private to the outside world, including users of a B-type object. 
 ```cpp
@@ -20,7 +20,7 @@ class Pointcol : public Point {
 };
 ```
 
-Since friend functions have total access to members of the derived class, they will also have access to protected members in the base class. However, declarations of friendship are not inherited; if A declared a friend function f, it is not automatically a friend of derived class B.
+Since [[Friend Functions||friend functions]] have total access to members of the derived class, they will also have access to protected members in the base class. However, declarations of friendship are not inherited; if A declared a friend function f, it is not automatically a friend of derived class B.
 ### Public Derivation
 The derivation `class Pointcol : public Point{ ... }` mean:
 - Public members of the base class are accessible to member and friend functions of the derived class, as well as users of the derived class.
@@ -55,7 +55,7 @@ While `p.colour()` is still accepted.
 
 This has two specific use cases:
 1. All the useful functions in the base class are redefined in the derived class, so there is no reason to access the old ones.
-2. Adapt an interface: the derived class adds nothing new and behaves like the base class, but with presents the user with a different set of functions.
+2. Adapt an interface: the derived class adds nothing new and behaves like the base class, but presents the user with a different set of functions.
 
 Subsequent derivations will not be able to access public and protected base class members made private in the derived class.
 ### Protected Derivation
@@ -78,7 +78,7 @@ class Pointcol : private Point {
 We can also use `using`for this purpose:
 ```cpp
 class Pointcol : private Point {
-	using Point::display9);
+	using Point::display();
 }
 ```
 

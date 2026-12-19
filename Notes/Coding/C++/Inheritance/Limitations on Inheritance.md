@@ -25,7 +25,7 @@ This only works if the inheritance is public.
 In either case, the result is a Point, even if both operands were Pointcol.
 ```cpp
 Pointcol a, b, c;
-c = a + b; //error result is a Point, there is no Point->Poincol conversion
+c = a + b; //error result is a Point, there is no Point->Pointcol conversion
 ```
 
 The fix is to redefine `operator+` in `Pointcol`.

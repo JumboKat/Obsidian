@@ -36,7 +36,7 @@ class B : public A {
 	float a;
 };
 ```
-Then if an object b is of type B, `b.a` refers to the float type of member b, but we can still access the int-type member belonging to class A using `b.A::a`. Redefining a member in B adds to the same member in A instead of replacing it.
+Then if an object b is of type B, `b.a` refers to the float type of member b, but we can still access the int-type member belonging to class A using `b.A::a` (if it was public). Redefining a member in B adds to the same member in A instead of replacing it.
 ### Redefinition and Over-definition
 If a function is overloaded in the base class A and redefined in the derived class B, the redefined function in the derived class is always called instead of those in the base class, (if called by an object of B-type) even if the call better suits a signature in A:
 ```cpp
@@ -47,7 +47,7 @@ class A{
 };
 class B : public A{
 	public:
-		void f(int n){...}
+		void f(float n){...}
 };
 
 int main(){

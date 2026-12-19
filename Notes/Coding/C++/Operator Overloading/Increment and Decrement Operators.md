@@ -1,7 +1,7 @@
 The **++ operator** (and --) can be over-defined. If it is, both the prefix and postfix operator must be explicitly and individually defined. If T designates a class type and ++ is defined as a member function:
 - The header `T operator++()` is used to define the prefix operator.
 - The header `T operator++(int)` is used to define the postfix operator. The int-type argument is a dummy that carries no value and is never used; it is simply to distinguish between the two function headers.
-If ++ is defined as a friend function:
+If ++ is defined as a [[Friend Functions||friend function]]:
 - The header `T operator++(T)` is used to define the prefix operator.
 - The header `T operator++(T, int)` is used to define the postfix operator.
 

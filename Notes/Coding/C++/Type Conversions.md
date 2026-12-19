@@ -162,7 +162,9 @@ class Point{
 };
 ```
 
-This makes the expression `a+3` (where a is a Point) possible through 1. a conversion of the int 3 to a Point through the constructor, and 2. the addition of two Points with the +operator. This is also equivalent to `operator+(a, Point(3))`.
+This makes the expression `a+3` (where a is a Point) possible through 
+1. a conversion of the int 3 to a Point through the constructor, and 
+2. the addition of two Points with the +operator. This is also equivalent to `operator+(a, Point(3))`.
 
 The fact that it is a friend function makes `5 + a` possible. If it were simply a member function, this would require the first operand being a Point type.
 

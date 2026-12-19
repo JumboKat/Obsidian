@@ -11,7 +11,7 @@ In this example, both a and b have access to the same n. Since only one copy of 
 ```cpp
 int Exple::n = 5;
 ```
-This can be done for both private and public static members. Unlike ordinary variables, static members are not initialized to zero by default.
+This can be done for both private and public static members. Unlike ordinary variables, static members are  initialized to zero by default.
 ### Static Constants
 Static constant members can be in initialized at the time of declaration, but they still must be declared outside the class (with no value) for the reservation of memory.
 ```cpp

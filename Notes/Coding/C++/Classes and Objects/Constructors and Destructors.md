@@ -63,9 +63,9 @@ Test::~Test(){
 ```
 ### Rules
 - A constructor is not limited to initializing values with the arguments provided. It can execute any desired code that is defined. For instance, a constructor can dynamically allocate member functions.
-- For dynamically allocated members, the assignment between objects using the = operator does not copy dynamic values (a=b). To do this requires overloading the operator=.
+- For dynamically allocated members, the assignment between objects using the = operator does not copy dynamic values (a=b). To do this requires [[Assignment Operator (=)||overloading the operator=]].
 - A destructor cannot take any arguments.
-- Neither a constructor nor a destructor returns any value. No type should be specified before the name, even **void**.
+- Neither a constructor nor a destructor returns any value. No type should be specified before the name, not even **void**.
 - Both can be public or private, though it is better to make them public.
 	- If a destructor is private, it can no longer be called directly, which is usually not serious as this is rarely useful.
 	- Privatizing a constructor means it can only be used by class member functions.

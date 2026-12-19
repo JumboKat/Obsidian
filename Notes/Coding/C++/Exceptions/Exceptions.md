@@ -1,6 +1,6 @@
-An **exception** is a unexpected condition that can occur during runtime that can jeopardize a program's continued execution. It is rare for a program to be detected and fixed in the same code. C++ instead uses **exception handling**, where the detection of an exception is separate from its treeatmment.
+An **exception** is a unexpected condition that can occur during runtime that can jeopardize a program's continued execution. It is rare for a program to be detected and fixed in the same code. C++ instead uses **exception handling**, where the detection of an exception is separate from its treatment.
 
-When an exception occurs, a `throw` statement triggers a sequence break, branching to an exception handler and passes it the type of exception. Every exception has a type, and the choice of handelrr depends on the type provided by `throw`.
+When an exception occurs, a `throw` statement triggers a sequence break, branching to an exception handler and passes it the type of exception. Every exception has a type, and the choice of handler depends on the type provided by `throw`.
 ### The *throw* Instruction
 To throw an exception, we must use an exception type (class or not). It is best use a class type, defined specifically to represent an exception. In this example, we define the class `Vect_limit` for this purpose, used to throw an exception in case of an index overflow:
 ```cpp

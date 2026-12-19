@@ -137,16 +137,16 @@ template <class T> T min(T a, T b, T c) {...}
 We can avoid ambiguity as long as the arguments do not match (e.g. different number, different positions of type parameters, different ordinary parameters, pointers or not). The following are all distinct definitions of the min function:
 
 ```cpp
-template T min( T a, T b) { // pattern I 
+template <class T> T min( T a, T b) { // pattern I 
 	if ( a < b) return a; else return b; } 
-template T min( T* a, T b) { // pattern II 
+template <class T> T min( T* a, T b) { // pattern II 
 	if (* a < b) return *a; else return b; } 
-template T min( T a, T* b) { // pattern III 
+template <class T> T min( T a, T* b) { // pattern III 
 	if ( a < * b) return a; else return *b; }
 ```
 However, a call such as `min(&n, &p)` breaks the logic, since pointer comparisons simply compare the addresses rather than the values they point to. We can define another function with the header `template T min(T*, T*)` that compares the pointed values:
 ```cpp
-template T min( T* a, T* b) { // patter IV
+template <class T> T min( T* a, T* b) { // patter IV
 	if (* a < * b) return *a; 
 	else return *b; 
 }
@@ -207,7 +207,7 @@ f(cn); // calls pattern II
 ### Algorithm to Instantiate a Function Template
 When a call to a function is made, the algorithm checks for the following possible functions to call in this order:
 - Ordinary functions with the exact name and type match. If one exact match is found, call it. If there are multiple, there is ambiguity (compilation error). 
-- All templates with the a matching name and type parameters. If only one exact match is found, call it.
+- All templates with a matching name and type parameters. If only one exact match is found, call it.
 - Among matching templates, choose the most specialized one. 
 - If no function template is suitable, re-examine all ordinary functions as simple over-defined functions.
 #### Examples
